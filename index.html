@@ -3,14 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Madeireira Ideal — Relacionamento com Clientes</title>
-<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="VINKIE: organize os clientes do seu WhatsApp, faça pós-venda e recupere clientes.">
+<title>VINKIE — clientes no WhatsApp</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2A1810">
+<link rel="icon" href="icon-96.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f0e8,#17130f);--panel:light-dark(#fffdf9,#211b16);--ink:light-dark(#26231f,#efe7dc);--muted:light-dark(#6f665c,#a99d8f);--line:light-dark(#e4dacb,#362c24);--brown:#2a1c13;--brown2:#3a281c;--wood:light-dark(#9a6a3c,#c99a69);--woodsoft:light-dark(#efe2d0,#3a2b1e);--ok:light-dark(#2f6b45,#7cc596);--warn:light-dark(#9a5b12,#e0a75b);--bad:light-dark(#a5342a,#ef8a7f);--gold:#b8892d;--silver:#8a8f95;--bronze:#9c6439}
+:root{color-scheme:light dark;--toca:#2A1810;--caramelo:#B4572B;--mel:#E39A5B;--creme:#F6E7CF;--papel:#FCF8F1;--musgo:#36502E;--zap:#157A3D;--grafite:#241E1A;--erro:#B42318;--bg:light-dark(var(--papel),#160E09);--panel:light-dark(#fff,#24160E);--ink:light-dark(var(--grafite),var(--creme));--muted:light-dark(#6F5E52,#C9B49B);--line:light-dark(#EADBC6,#3E2A1E);--brown:var(--toca);--brown2:#3A2418;--wood:light-dark(var(--caramelo),var(--mel));--woodsoft:light-dark(var(--creme),#3A2418);--ok:light-dark(var(--zap),#5FD08C);--warn:light-dark(#9A5B12,#E0A75B);--bad:light-dark(var(--erro),#F0857A);--gold:#B8892D;--silver:#8A8F95;--bronze:#9C6439;--green:var(--zap)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -26,27 +30,53 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 <body>
 <style>
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-aside{background:var(--brown);color:#eadfce;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px}
+aside{background:var(--brown);color:var(--creme);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px}
 .brand{display:flex;gap:11px;align-items:center;padding:0 8px}
-.mark{width:38px;height:38px;border-radius:10px;background:repeating-linear-gradient(100deg,#8b5e34 0 5px,#a4733f 5px 9px,#7a5029 9px 12px);display:grid;place-items:center;font:700 17px "Inter Tight";color:#fff8ee}
-.brand b{display:block;font:700 15px "Inter Tight";color:#fff}.brand small{color:#bba58b;font-size:12px}
+.mark{width:38px;height:38px;border-radius:10px;background:repeating-linear-gradient(100deg,var(--caramelo) 0 5px,#C46A3B 5px 9px,#9E4A22 9px 12px);display:grid;place-items:center;font:700 17px "Inter Tight";color:#fff8ee}
+.chip{display:block;margin:0 8px;padding:8px 12px;border-radius:10px;background:#3A2418;color:var(--creme);text-decoration:none;font-size:13px}.chip b{color:var(--mel)}
+.brand b{display:block;font:700 15px "Inter Tight";color:#fff}.brand small{color:#C9B49B;font-size:12px}
 nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
-nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#d8c9b5;text-decoration:none;font-weight:500;min-height:42px}
-nav a:hover{background:var(--brown2);color:#fff}nav a.on{background:#4a3424;color:#fff;box-shadow:inset 3px 0 0 #c99a69}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#E6D3BA;text-decoration:none;font-weight:500;min-height:42px}
+nav a:hover{background:var(--brown2);color:#fff}nav a.on{background:#4A2C1C;color:#fff;box-shadow:inset 3px 0 0 var(--mel)}
 nav svg{width:18px;height:18px;flex:none;opacity:.85}
-nav .n{margin-left:auto;background:#6b4a30;color:#fff;border-radius:20px;font-size:12px;padding:1px 8px}
-.who{margin-top:auto;font-size:12px;color:#bba58b;padding:0 8px;line-height:1.4}
+nav .n{margin-left:auto;background:var(--caramelo);color:#fff;border-radius:20px;font-size:12px;padding:1px 8px}
+.who{margin-top:auto;font-size:12px;color:#C9B49B;padding:0 8px;line-height:1.4}
 main{padding:26px clamp(14px,3vw,36px) 60px;max-width:1320px;width:100%}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .top h1{font-size:clamp(26px,3vw,36px)}.top p{margin:6px 0 0;color:var(--muted)}
 .btn.menu{display:none}.shade{display:none}
 @media(max-width:900px){.btn.menu{display:inline-flex;margin-bottom:10px}.app{grid-template-columns:1fr}aside{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-100%);transition:transform .25s}aside.open{transform:none}.shade{position:fixed;inset:0;background:#0006;z-index:25;display:none}.shade.on{display:block}}
 </style>
-<div class="app">
+<div id="auth" hidden></div>
+<style>
+#auth{min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,#5A321D 0%,var(--toca) 62%);color:var(--creme);display:grid;place-items:center;padding:24px 18px}
+#auth .box{width:min(440px,100%);display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+#auth .tico{width:min(240px,62vw);height:auto;filter:drop-shadow(0 18px 30px #0007)}
+@keyframes tico{50%{transform:translateY(-6px) rotate(-1deg)}}
+
+.tw{position:relative;display:inline-block;line-height:0}.tw .tico{transform-origin:50% 95%;animation:ticoIdle 4.2s ease-in-out infinite}.tw i{position:absolute;left:26%;top:27%;font-style:normal;line-height:1;color:var(--mel);font-size:20px;opacity:0;pointer-events:none;animation:coracao 4.2s ease-out infinite}.tw i:nth-child(2){animation-delay:1.4s;color:var(--zap)}.tw i:nth-child(3){animation-delay:2.8s;color:var(--caramelo)}@keyframes ticoIdle{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}22%{transform:translateY(-7px) rotate(-1.6deg) scale(.99,1.015)}50%{transform:translateY(0) rotate(0) scale(1.012,.988)}72%{transform:translateY(-5px) rotate(1.2deg) scale(.995,1.01)}}@keyframes coracao{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:1}70%{opacity:.85}100%{opacity:0;transform:translate(-22px,-70px) scale(1.15) rotate(-14deg)}}.tw.pulo .tico{animation:ticoPulo .7s cubic-bezier(.3,1.6,.5,1) 1,ticoIdle 4.2s ease-in-out .7s infinite}@keyframes ticoPulo{0%{transform:scale(1,1)}30%{transform:translateY(2px) scale(1.06,.92)}60%{transform:translateY(-14px) scale(.96,1.05)}100%{transform:none}}@media (prefers-reduced-motion:reduce){.tw .tico,.tw i,#auth .tico{animation:none!important}.tw i{display:none}}
+#auth h1{font-size:clamp(34px,9vw,46px);letter-spacing:.02em;color:#fff}
+#auth h1 span{color:var(--mel)}
+#auth p.lead{margin:0;color:#e3d2bd;font-size:17px;max-width:30ch}
+#auth .card{background:#fffdf9;color:#26231f;width:100%;text-align:left}
+#auth .btn{width:100%;min-height:48px;font-size:16px}
+#auth .btn.green{background:var(--zap);color:#fff}
+#auth .btn.light{background:transparent;border-color:#8a6a4f;color:#f5ecdf}
+#auth a{color:var(--mel)}
+#auth .card a{color:var(--caramelo)}
+#auth .fine{font-size:13px;color:#cdb9a1}
+#auth .card .fine{color:#6f665c}
+.paywall .tw{display:block;width:120px;margin:0 auto 6px}.paywall .tico{width:120px;display:block}
+.paywall ul{margin:8px 0 0;padding-left:20px}
+.price{font:700 34px "Inter Tight";color:var(--ink)}.price small{font:500 15px Inter;color:var(--muted)}
+.btn.green{background:var(--zap);color:#fff}
+</style>
+<div class="app" id="app" hidden>
 <aside id="side">
- <div class="brand"><div class="mark">MI</div><div><b>Madeireira Ideal</b><small>Relacionamento com clientes</small></div></div>
+ <div class="brand"><img src="icon-96.png" alt="" width="40" height="40" style="border-radius:12px"><div><b>VINKIE</b><small id="empNome">Clientes no WhatsApp</small></div></div>
+ <a href="#plano" id="planoChip" class="chip" style="display:none"></a>
  <nav id="nav"></nav>
- <div class="who" id="who"><span id="whoMail">Acesso restrito à equipe.</span><br><button class="btn ghost sm" id="sair" style="margin-top:8px;color:#eadfce;border-color:#6b4a30;display:none">Sair</button></div>
+ <div class="who" id="who"><span id="whoMail"></span><br><button class="btn ghost sm" id="sair" style="margin-top:8px;color:var(--creme);border-color:#6A4430;display:none">Sair</button></div>
 </aside>
 <div class="shade" id="shade"></div>
 <main id="main">
@@ -58,9 +88,9 @@ main{padding:26px clamp(14px,3vw,36px) 60px;max-width:1320px;width:100%}
 
 <style>
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:9px;border:1px solid transparent;background:var(--btn);color:var(--btnink);cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
-:root{--btn:light-dark(#2a1c13,#c99a69);--btnink:light-dark(#fff,#1d140d)}
+:root{--btn:light-dark(var(--caramelo),var(--mel));--btnink:light-dark(#fff,var(--toca))}
 .btn:hover{filter:brightness(1.12)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{background:var(--woodsoft)}
-.btn.wa{background:#1f7a4a;color:#fff}.btn.danger{background:transparent;color:var(--bad);border-color:currentColor}.btn.sm{min-height:34px;padding:5px 11px;font-size:13px}
+.btn.wa{background:var(--zap);color:#fff}.btn.danger{background:transparent;color:var(--bad);border-color:currentColor}.btn.sm{min-height:34px;padding:5px 11px;font-size:13px}
 .btn[disabled]{opacity:.5;cursor:not-allowed}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -70,7 +100,7 @@ main{padding:26px clamp(14px,3vw,36px) 60px;max-width:1320px;width:100%}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 16px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
 .kpi:hover{transform:translateY(-2px);border-color:var(--wood)}
 .kpi span{display:block;font-size:13px;color:var(--muted)}.kpi b{display:block;font:700 30px "Inter Tight";margin-top:4px;font-variant-numeric:tabular-nums}
-.kpi .pill{display:inline-block;font-size:14px;margin-top:6px}.kpi.hi{background:var(--brown);border-color:var(--brown);color:#fff}.kpi.hi span{color:#d6c3a8}
+.kpi .pill{display:inline-block;font-size:14px;margin-top:6px}.kpi.hi{background:var(--brown);border-color:var(--brown);color:#fff}.kpi.hi span{color:#E6D3BA}
 table{width:100%;border-collapse:collapse}
 th{font-weight:600;font-size:13px;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
 td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -86,10 +116,10 @@ td a{color:inherit;font-weight:600}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--wood);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(1turn)}}
 .alert{padding:12px 14px;border-radius:11px;margin-bottom:14px;border:1px solid var(--line);background:var(--panel)}
-.alert.warn{border-color:#9a5b1255;background:light-dark(#fbf1e3,#2c2113)}.alert.bad{border-color:#a5342a55;background:light-dark(#fbeceb,#2e1816)}
+.alert.warn{border-color:#9a5b1255;background:light-dark(#FBF0E1,#2C1D12)}.alert.bad{border-color:#B4231855;background:light-dark(#FCEDEB,#2E1512)}
 .bars{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px}
 .bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:12px;color:var(--muted)}
-.bars i{display:block;width:100%;max-width:46px;background:linear-gradient(180deg,var(--wood),light-dark(#7a5029,#9a6a3c));border-radius:6px 6px 2px 2px;min-height:2px;animation:grow .6s ease-out both;transform-origin:bottom}
+.bars i{display:block;width:100%;max-width:46px;background:linear-gradient(180deg,var(--wood),light-dark(#8F431F,#B4572B));border-radius:6px 6px 2px 2px;min-height:2px;animation:grow .6s ease-out both;transform-origin:bottom}
 .bars b{color:var(--ink);font-size:12px}
 @keyframes grow{from{transform:scaleY(0)}}
 .hbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
@@ -144,14 +174,14 @@ const fmtPhone=s=>{const d=digits(s);const m=d.match(/^55(\d{2})(\d{4,5})(\d{4})
 const first=n=>String(n||'').trim().split(/\s+/)[0]||'';
 const toast=(m,err)=>{const d=document.createElement('div');d.textContent=m;if(err)d.className='err';$('#toast').append(d);setTimeout(()=>d.remove(),3800)};
 
-const CFG_DEF={linkAvaliacao:'',prataMinCompras:2,goldMinCompras:4,goldMinValor:5000,ativoDias:90,posVendaApos:2,lojaNome:'Madeireira Ideal'};
-const cfg=()=>Object.assign({},CFG_DEF,(S.config.find(c=>c.id==='geral')||{}));
+const CFG_DEF={linkAvaliacao:'',prataMinCompras:2,goldMinCompras:4,goldMinValor:5000,ativoDias:90,posVendaApos:2,lojaNome:''};
+const cfg=()=>{const c=Object.assign({},CFG_DEF,(S.config.find(c=>c.id==='geral')||{}));if(!c.lojaNome)c.lojaNome=EMP?.nome||'nossa loja';return c};
 const MODELOS_PADRAO=[
- {id:'pos',tipo:'Pós-venda',nome:'Acompanhamento da entrega',texto:'Olá, {nome}! Aqui é da {loja}. Passando para saber se o material chegou certinho e se ficou tudo como você precisava. Qualquer ajuste, é só chamar por aqui.'},
- {id:'agr',tipo:'Agradecimento',nome:'Obrigado pela compra',texto:'Olá, {nome}! Obrigado por comprar com a {loja}. Foi um prazer atender você. Quando precisar de madeira ou material para a obra, conte com a gente.'},
+ {id:'pos',tipo:'Pós-venda',nome:'Acompanhamento da entrega',texto:'Olá, {nome}! Aqui é da {loja}. Passando para saber se deu tudo certo com a sua compra e se ficou como você precisava. Qualquer ajuste, é só chamar por aqui.'},
+ {id:'agr',tipo:'Agradecimento',nome:'Obrigado pela compra',texto:'Olá, {nome}! Obrigado por comprar com a {loja}. Foi um prazer atender você. Quando precisar, conte com a gente.'},
  {id:'ava',tipo:'Avaliação',nome:'Convite para avaliar no Google',texto:'Olá, {nome}! Aqui é da {loja}. Se puder, conte como foi sua experiência com a gente no Google. Sua opinião sincera, seja ela qual for, ajuda a gente a melhorar: {link}'},
- {id:'rea',tipo:'Reativação',nome:'Faz tempo que não conversamos',texto:'Olá, {nome}! Aqui é da {loja}. Faz um tempo que não falamos. Tem alguma obra ou reforma em vista? Se precisar de orçamento, é só mandar a lista por aqui.'},
- {id:'orc',tipo:'Orçamento',nome:'Retorno de orçamento',texto:'Olá, {nome}! Aqui é da {loja}. Conseguiu ver o orçamento que enviamos? Se quiser ajustar medidas ou quantidades, posso refazer.'}];
+ {id:'rea',tipo:'Reativação',nome:'Faz tempo que não conversamos',texto:'Olá, {nome}! Aqui é da {loja}. Faz um tempo que não falamos. Se precisar de alguma coisa, é só chamar por aqui. Vai ser um prazer atender você de novo.'},
+ {id:'orc',tipo:'Orçamento',nome:'Retorno de orçamento',texto:'Olá, {nome}! Aqui é da {loja}. Conseguiu ver o orçamento que enviamos? Se quiser ajustar alguma coisa, é só me falar.'}];
 const modelos=()=>S.modelos.length?S.modelos:MODELOS_PADRAO;
 const fill=(t,c)=>String(t||'').replaceAll('{nome}',first(c?.nome)).replaceAll('{loja}',cfg().lojaNome).replaceAll('{link}',cfg().linkAvaliacao||'[link de avaliação não configurado]');
 
@@ -188,16 +218,16 @@ async function save(col,id,data,merge){
  const now=new Date().toISOString(); id=id||newId();
  let body; if(merge){const cur=S[col].find(x=>x.id===id); if(!cur){toast('Registro não encontrado.',1);throw new Error('nf')} const {id:_,...rest}=cur; body={...rest,...data,atualizadoEm:now}}
  else body={...data,criadoEm:data.criadoEm||now,atualizadoEm:now};
- const {error}=await db.from(col).upsert({id,data:body,atualizado_em:now});
- if(error){toast(/row-level|permission|42501/i.test(error.message)?'Você não tem permissão para alterar dados. Peça ao responsável para incluir seu e-mail na equipe.':'Não foi possível salvar. Tente de novo.',1);throw error}
+ const {error}=await db.from(col).upsert({empresa_id:EMP.id,id,data:body,atualizado_em:now},{onConflict:'empresa_id,id'});
+ if(error){if(/LIMITE_GRATIS/.test(error.message)){paywall('limite')}else toast(/row-level|permission|42501/i.test(error.message)?'Você não tem permissão para alterar dados.':'Não foi possível salvar. Tente de novo.',1);throw error}
  upsertLocal(col,id,body); return id;
 }
-async function del(col,id){const {error}=await db.from(col).delete().eq('id',id); if(error){toast('Não foi possível excluir.',1);throw error} S[col]=S[col].filter(x=>x.id!==id); sched()}
+async function del(col,id){const {error}=await db.from(col).delete().eq('empresa_id',EMP.id).eq('id',id); if(error){toast('Não foi possível excluir.',1);throw error} S[col]=S[col].filter(x=>x.id!==id); sched()}
 function upsertLocal(col,id,body){const i=S[col].findIndex(x=>x.id===id); const row={id,...body}; if(i>=0)S[col][i]=row; else S[col].push(row); sched()}
 
 /* ---------- Navegação ---------- */
 const ICO={dash:'M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z',cli:'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 21c0-4 4-6 8-6s8 2 8 6',pos:'M20 6 9 17l-5-5',ava:'m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',fid:'M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z',wa:'M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z',ina:'M12 7v5l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',rel:'M4 20V10m6 10V4m6 16v-7m4 7H2',imp:'M12 3v12m0 0-4-4m4 4 4-4M4 21h16',cfg:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 1-2-2V4h-4v2L9 8 7 7l-2 4 2 1v2l-2 1 2 4 2-1 2 2v2h4v-2l2-2 2 1 2-4-2-1z'};
-const PAGES=[['dashboard','Painel','dash'],['clientes','Clientes','cli'],['pos-venda','Pós-venda','pos'],['avaliacoes','Avaliações Google','ava'],['fidelidade','Fidelidade','fid'],['whatsapp','Central WhatsApp','wa'],['inativos','Clientes inativos','ina'],['relatorios','Relatórios','rel'],['importar','Importar dados','imp'],['configuracoes','Configurações','cfg']];
+const PAGES=[['dashboard','Painel','dash'],['clientes','Clientes','cli'],['pos-venda','Pós-venda','pos'],['avaliacoes','Avaliações Google','ava'],['fidelidade','Fidelidade','fid'],['whatsapp','Central WhatsApp','wa'],['inativos','Clientes inativos','ina'],['relatorios','Relatórios','rel'],['importar','Importar dados','imp'],['equipe','Equipe','cli'],['plano','Plano','fid'],['configuracoes','Configurações','cfg'],['conta','Minha conta','cfg']];
 function drawNav(){const h=(location.hash.slice(1)||'dashboard'); const cur=h.startsWith('cliente-')?'clientes':h;
  const cnt={'pos-venda':S.clientes.filter(c=>st(c).precisaPos).length,'inativos':S.clientes.filter(c=>{const d=st(c).diasSemCompra;return d!=null&&d>=90}).length};
  $('#nav').innerHTML=PAGES.map(([id,t,i])=>`<a href="#${id}" class="${cur===id?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICO[i]}"/></svg>${t}${cnt[id]?`<span class="n">${cnt[id]}</span>`:''}</a>`).join('')}
@@ -208,7 +238,7 @@ function route(){ $('#side').classList.remove('open');$('#shade').classList.remo
  const h=location.hash.slice(1)||'dashboard'; recalc();
  const v=$('#view'); try{
  if(h.startsWith('cliente-'))return vCliente(h.slice(8));
- ({dashboard:vDash,clientes:vClientes,'pos-venda':vPos,avaliacoes:vAva,fidelidade:vFid,whatsapp:vWa,inativos:vIna,relatorios:vRel,importar:vImp,configuracoes:vCfg}[h]||vDash)();
+ ({dashboard:vDash,clientes:vClientes,'pos-venda':vPos,avaliacoes:vAva,fidelidade:vFid,whatsapp:vWa,inativos:vIna,relatorios:vRel,importar:vImp,configuracoes:vCfg,equipe:vEquipe,plano:vPlano,conta:vConta,privacidade:vPriv,'assinatura-ok':vAssOk}[h]||vDash)();
  }catch(e){console.error(e);v.innerHTML=`<div class="alert bad">Ocorreu um erro ao montar esta tela. Atualize a página.</div>`}
 }
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
@@ -307,6 +337,7 @@ function vCliente(id){
 
 function formCliente(c){
  const n=!c; c=c||{};
+ if(n&&!ehPro()&&S.clientes.length>=LIMITE){paywall('limite');return}
  openDlg(n?'Novo cliente':'Editar cliente',`<form class="form" id="fc">
  <div class="full"><label for="c_nome">Nome *</label><input id="c_nome" required value="${esc(c.nome||'')}"></div>
  <div><label for="c_wa">WhatsApp *</label><input id="c_wa" inputmode="tel" required placeholder="(11) 99999-9999" value="${esc(c.whatsapp?fmtPhone(c.whatsapp):'')}"></div>
@@ -407,7 +438,7 @@ function vAva(){
  const eleg=S.clientes.filter(c=>{const s=st(c);return s.cp.length&&!s.convite&&!c.optOut&&!c.insatisfeito});
  const conv=S.convites.slice().sort((a,b)=>(b.dataConvite||'').localeCompare(a.dataConvite||''));
  const rec=conv.filter(x=>x.avaliacaoRecebida).length;
- $('#view').innerHTML=`${k.linkAvaliacao?'':'<div class="alert warn">Configure o link oficial de avaliação da Madeireira Ideal em <a href="#configuracoes">Configurações</a> antes de enviar convites.</div>'}
+ $('#view').innerHTML=`${k.linkAvaliacao?'':'<div class="alert warn">Configure o link oficial de avaliação da sua empresa em <a href="#configuracoes">Configurações</a> antes de enviar convites.</div>'}
  <div class="alert">Os convites pedem uma opinião sincera, positiva ou negativa. Nunca ofereça desconto, brinde ou vantagem em troca de avaliação: isso fere as regras do Google e o Código de Defesa do Consumidor.</div>
  <div class="kpis"><div class="kpi hi"><span>Elegíveis</span><b>${eleg.length}</b></div><div class="kpi"><span>Convites enviados</span><b>${conv.length}</b></div><div class="kpi"><span>Avaliações confirmadas</span><b>${rec}</b></div><div class="kpi"><span>Taxa de retorno</span><b>${conv.length?Math.round(rec/conv.length*100)+'%':'—'}</b></div></div>
  <div class="grid g2" style="align-items:start"><div class="card"><h2>Elegíveis para convite <small>já compraram e ainda não foram convidados</small></h2>${eleg.length?`<table><tbody>${eleg.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a><div class="small muted">Última compra ${fmtD(st(c).ultimaCompra)}</div></td><td style="text-align:right"><button class="btn sm wa" data-wa="${esc(c.id)}" data-m="ava" ${k.linkAvaliacao?'':'disabled'}>Convidar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum cliente elegível agora.</div>'}<p class="note">Clientes insatisfeitos ficam de fora até o atendimento ser resolvido.</p></div>
@@ -473,7 +504,7 @@ function vIna(){
  $('#view').innerHTML=`<div class="tabs">${[30,60,90,180].map(d=>`<button data-d="${d}" class="${f.d===d?'on':''}">${d}+ dias</button>`).join('')}</div>
  <div class="grid g2" style="align-items:start"><div class="card"><h2>Sem compra há ${f.d}+ dias <small>${L.length}</small></h2>${L.length?`<table class="stack"><thead><tr><th>Cliente</th><th>Última compra</th><th>Dias</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a> ${nivelPill(st(c).nivel)}</td><td>${fmtD(st(c).ultimaCompra)}</td><td>${st(c).diasSemCompra}</td><td><button class="btn sm wa" data-wa="${esc(c.id)}" data-m="rea">Reativar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum cliente nesse período.</div>'}</div>
  <div class="card"><h2>Pediram orçamento e não compraram <small>${so.length}</small></h2>${so.length?`<table><tbody>${so.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a><div class="small muted">${esc(st(c).orc[0]?.produtos||'')}</div></td><td class="small">${fmtD(st(c).ultimoContato)}</td><td><button class="btn sm ghost" data-wa="${esc(c.id)}" data-m="orc">Retomar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Ninguém nesta lista.</div>'}
- <h2 style="margin-top:18px">Sugestões de mensagem</h2><ul class="small" style="padding-left:18px;margin:0"><li>Pergunte sobre a obra ou reforma, sem pressão de venda.</li><li>Lembre o que o cliente comprou da última vez e ofereça o complemento (ex.: quem levou telha pode precisar de caibro e ripa).</li><li>Para quem só pediu orçamento, ofereça refazer com outras medidas ou prazos.</li><li>Evite mandar mais de uma mensagem de reativação por mês para a mesma pessoa.</li></ul></div></div>`;
+ <h2 style="margin-top:18px">Sugestões de mensagem</h2><ul class="small" style="padding-left:18px;margin:0"><li>Puxe conversa sem pressão de venda: pergunte como o cliente está.</li><li>Lembre o que ele comprou da última vez e ofereça algo que combine.</li><li>Para quem só pediu orçamento, ofereça refazer com outras condições ou prazos.</li><li>Evite mandar mais de uma mensagem de reativação por mês para a mesma pessoa.</li></ul></div></div>`;
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{f.d=+b.dataset.d;vIna()});
 }
 
@@ -529,7 +560,8 @@ function vImp(){
    if(!nome||wa.length<12){inv.push(nome||r[iW]);continue} if(exist.has(wa)){dup.push(nome);continue} exist.add(wa);
    const dm=(r[iD]||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);novos.push({nome,whatsapp:wa,primeiroContato:dm?`${dm[3]}-${dm[2]}-${dm[1]}`:today(),perfil:iP>=0?r[iP].trim():'',observacoes:iO>=0?r[iO].trim():''})}
   $('#prev').innerHTML=`<div class="alert">${novos.length} novos · ${dup.length} já cadastrados (ignorados) · ${inv.length} sem nome ou telefone válido</div>${novos.length?`<button class="btn" id="doimp">Importar ${novos.length} clientes</button>`:''}`;
-  if(novos.length)$('#doimp').onclick=async()=>{const b=$('#doimp');b.disabled=true;let i=0;try{for(const n of novos){await save('clientes',null,{...n,origem:'Importação CSV: '+file.name+' em '+fmtD(today())});b.innerHTML=`<span class="spin"></span> ${++i}/${novos.length}`}toast(i+' clientes importados.');location.hash='clientes'}catch{b.disabled=false;b.textContent='Tentar de novo'}}};
+  if(novos.length)$('#doimp').onclick=async()=>{const b=$('#doimp');b.disabled=true;let i=0;try{if(!ehPro()&&S.clientes.length+novos.length>LIMITE){paywall('limite');b.disabled=false;b.textContent='Importar';return}
+  for(const n of novos){await save('clientes',null,{...n,origem:'Importação CSV: '+file.name+' em '+fmtD(today())});b.innerHTML=`<span class="spin"></span> ${++i}/${novos.length}`}toast(i+' clientes importados.');location.hash='clientes'}catch{b.disabled=false;b.textContent='Tentar de novo'}}};
 }
 function parseCSV(t){const sep=(t.split('\n')[0].match(/;/g)||[]).length>=(t.split('\n')[0].match(/,/g)||[]).length?';':',';const out=[];let row=[],cur='',q=false;t=t.replace(/^\ufeff/,'');
  for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(cur);cur=''}else if(ch==='\n'){row.push(cur.replace(/\r$/,''));out.push(row);row=[];cur=''}else cur+=ch}
@@ -540,57 +572,205 @@ function vCfg(){const k=cfg();
  head('Configurações','Link de avaliação, critérios de fidelidade e privacidade');
  $('#view').innerHTML=`<div class="grid g2" style="align-items:start"><div class="card"><h2>Empresa e campanha</h2><form class="form">
  <div class="full"><label for="k_l">Link oficial de avaliação no Google</label><input id="k_l" type="url" placeholder="https://g.page/r/..." value="${esc(k.linkAvaliacao)}"><p class="note">No Perfil da Empresa no Google: “Pedir avaliações” → copiar link.</p></div>
- <div class="full"><label for="k_n">Nome usado nas mensagens</label><input id="k_n" value="${esc(k.lojaNome)}"></div>
+ <div class="full"><label for="k_n">Nome usado nas mensagens (em branco = nome da empresa)</label><input id="k_n" value="${esc(k.lojaNome)}"></div>
  <div class="full"><label for="k_r">Seu nome (fica salvo só neste aparelho, para registrar quem fez o contato)</label><input id="k_r" value="${esc(localStorage_get('responsavel'))}"></div></form></div>
  <div class="card"><h2>Critérios de fidelidade</h2><form class="form">
  <div><label for="k_p">Prata a partir de (compras)</label><input id="k_p" type="number" min="1" value="${k.prataMinCompras}"></div>
  <div><label for="k_g">Gold a partir de (compras)</label><input id="k_g" type="number" min="1" value="${k.goldMinCompras}"></div>
  <div><label for="k_v">ou Gold a partir de (R$ em compras)</label><input id="k_v" type="number" min="0" value="${k.goldMinValor||''}"></div>
  <div><label for="k_a">Cliente ativo se teve contato nos últimos (dias)</label><input id="k_a" type="number" min="1" value="${k.ativoDias}"></div></form></div>
- <div class="card"><h2>Privacidade e LGPD</h2><ul class="small" style="padding-left:18px;margin:0"><li>Só acessa quem tem usuário criado no Supabase (Authentication) e o e-mail incluído na tabela <b>equipe</b>. Quem sai da empresa: remova o e-mail da tabela e apague o usuário.</li><li>Guarde apenas o necessário para o atendimento: nome, WhatsApp e histórico comercial. Não registre CPF, endereço completo ou dados bancários nas observações.</li><li>Se o cliente pedir para não receber mensagens, marque “Não quer receber mensagens” na ficha.</li><li>Na ficha de cada cliente há “Exportar dados” (direito de acesso) e “Excluir cliente” (direito de exclusão).</li></ul></div></div>
+ <div class="card"><h2>Privacidade e LGPD</h2><ul class="small" style="padding-left:18px;margin:0"><li>Só acessa quem tem login na sua empresa. O dono convida e remove pessoas em <a href="#equipe">Equipe</a>.</li><li>Guarde apenas o necessário para o atendimento: nome, WhatsApp e histórico comercial. Não registre CPF, endereço completo ou dados bancários nas observações.</li><li>Se o cliente pedir para não receber mensagens, marque “Não quer receber mensagens” na ficha.</li><li>Na ficha de cada cliente há “Exportar dados” (direito de acesso) e “Excluir cliente” (direito de exclusão).</li></ul></div></div>
  <div class="row" style="margin-top:14px"><button class="btn" id="k_s">Salvar configurações</button></div>`;
  $('#k_s').onclick=async()=>{const l=$('#k_l').value.trim();if(l&&!/^https:\/\//.test(l)){toast('O link precisa começar com https://',1);return}
   localStorage_set('responsavel',$('#k_r').value.trim());
-  const d={linkAvaliacao:l,lojaNome:$('#k_n').value.trim()||'Madeireira Ideal',prataMinCompras:+$('#k_p').value||2,goldMinCompras:+$('#k_g').value||4,goldMinValor:+$('#k_v').value||0,ativoDias:+$('#k_a').value||90};
+  const d={linkAvaliacao:l,lojaNome:$('#k_n').value.trim(),prataMinCompras:+$('#k_p').value||2,goldMinCompras:+$('#k_g').value||4,goldMinValor:+$('#k_v').value||0,ativoDias:+$('#k_a').value||90};
   if(d.goldMinCompras<=d.prataMinCompras){toast('Gold precisa de mais compras que Prata.',1);return}
   await save('config','geral',d);toast('Configurações salvas.')};
 }
 
-/* ---------- Inicialização ---------- */
+/* ---------- VINKIE: conta, empresa e plano ---------- */
+const LIMITE=50, PRECO='R$ 29,90';
+const STRIPE_LINK='https://buy.stripe.com/test_7sY28r7HAgSHcza73aa3u01'; // trocar pelo link de produção
+const SUPORTE_EMAIL=''; // e-mail de suporte exibido na política de privacidade
+let EMP=null, EU=null, MEMBROS=[], CONVITES=[], USER=null;
+const ehPro=()=>!!EMP&&EMP.plano==='pro'&&(!EMP.assinatura_ate||new Date(EMP.assinatura_ate)>new Date());
+const souDono=()=>EU?.papel==='dono';
+// dentro do app da Play Store a assinatura é pela Google, nunca por link externo
+const NO_APP=(()=>{try{if(document.referrer.startsWith('android-app://'))sessionStorage.setItem('mi_twa','1');return sessionStorage.getItem('mi_twa')==='1'}catch{return false}})();
+
 let timer, render=null;
-const sched=()=>{cancelAnimationFrame(render);render=requestAnimationFrame(()=>{if(dlg.open)return;const y=scrollY;route();scrollTo(0,y)})};
+const sched=()=>{cancelAnimationFrame(render);render=requestAnimationFrame(()=>{if(dlg.open||!S.ready)return;const y=scrollY;route();scrollTo(0,y)})};
 dlg.addEventListener('close',sched);
-function loginView(msg){head('Entrar','Acesso restrito à equipe da Madeireira Ideal');$('#actions').innerHTML='';
- $('#view').innerHTML=`<div class="card" style="max-width:420px"><form id="lf" class="form" style="grid-template-columns:1fr">
+
+/* ----- telas de entrada (boas-vindas, cadastro, login) ----- */
+const A=$('#auth');
+function showAuth(html){$('#app').hidden=true;A.hidden=false;A.innerHTML=`<div class="box">${html}</div>`;scrollTo(0,0)}
+function showApp(){A.hidden=true;A.innerHTML='';$('#app').hidden=false}
+const TICO='<span class="tw"><i>♥</i><i>♥</i><i>♥</i><img class="tico" src="tico.webp" alt="Tico, o mascote do VINKIE" width="260" height="380"></span>';
+const errMsg=m=>/Invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered|already been registered/i.test(m)?'Este e-mail já tem conta. Use "Já tenho conta".':/Email not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos antes de entrar.':/Password should be|at least/i.test(m)?'A senha precisa ter pelo menos 6 caracteres.':/rate limit|seconds/i.test(m)?'Muitas tentativas. Espere um pouco e tente de novo.':/signups not allowed|Signups not allowed/i.test(m)?'Cadastros estão fechados no momento.':'Não foi possível concluir. Tente de novo.';
+
+function vBemVindo(){showAuth(`${TICO}<h1>VIN<span>KIE</span></h1><p class="lead">Organize seus clientes do WhatsApp, faça pós-venda e traga quem sumiu de volta.</p>
+ <button class="btn green" id="a_new">Criar conta grátis</button><button class="btn light" id="a_have">Já tenho conta</button>
+ <p class="fine">Ao continuar você concorda com a <a href="#privacidade" id="a_priv">Política de Privacidade</a>.</p>`);
+ $('#a_new').onclick=vCadastro;$('#a_have').onclick=()=>vEntrar();$('#a_priv').onclick=e=>{e.preventDefault();vPrivPublica()}}
+
+function vCadastro(msg){showAuth(`<span class="tw"><i>♥</i><i>♥</i><i>♥</i><img class="tico" src="tico.webp" alt="" style="width:120px"></span>
+ <div class="card"><h2 style="font-size:22px;margin-bottom:12px">Criar conta</h2><form id="cf" class="form" style="grid-template-columns:1fr">
+ <div><label for="c_n">Seu nome</label><input id="c_n" autocomplete="name" required></div>
+ <div><label for="c_e">E-mail</label><input id="c_e" type="email" autocomplete="email" required></div>
+ <div><label for="c_p">Senha (mínimo 6 caracteres)</label><input id="c_p" type="password" autocomplete="new-password" minlength="6" required></div>
+ <label class="chk"><input type="checkbox" id="c_ok" required> Li e aceito a <a href="#" id="c_priv">Política de Privacidade</a></label>
+ ${msg?`<div class="alert bad">${esc(msg)}</div>`:''}<button class="btn green" id="c_b">Criar conta</button></form>
+ <p class="fine" style="margin-top:12px">Já tem conta? <a href="#" id="c_login">Entrar</a></p></div>`);
+ $('#c_login').onclick=e=>{e.preventDefault();vEntrar()};$('#c_priv').onclick=e=>{e.preventDefault();vPrivPublica(vCadastro)};
+ $('#cf').onsubmit=async e=>{e.preventDefault();const b=$('#c_b');b.disabled=true;b.innerHTML='<span class="spin"></span> Criando';
+  const nome=$('#c_n').value.trim(),email=$('#c_e').value.trim();
+  try{localStorage.setItem('mi_nome',nome)}catch{}
+  const {data,error}=await db.auth.signUp({email,password:$('#c_p').value,options:{data:{nome},emailRedirectTo:location.origin+location.pathname}});
+  if(error){vCadastro(errMsg(error.message));return}
+  if(!data.session){showAuth(`${TICO}<h1 style="font-size:30px">Confirme seu e-mail</h1><p class="lead">Enviamos um link para <b>${esc(email)}</b>. Toque nele para ativar sua conta e depois entre.</p><button class="btn light" id="x">Já confirmei, entrar</button>`);$('#x').onclick=()=>vEntrar();return}
+  start()}}
+
+function vEntrar(msg,ok){showAuth(`<span class="tw"><i>♥</i><i>♥</i><i>♥</i><img class="tico" src="tico.webp" alt="" style="width:120px"></span>
+ <div class="card"><h2 style="font-size:22px;margin-bottom:12px">Entrar</h2><form id="lf" class="form" style="grid-template-columns:1fr">
  <div><label for="l_e">E-mail</label><input id="l_e" type="email" autocomplete="username" required></div>
  <div><label for="l_p">Senha</label><input id="l_p" type="password" autocomplete="current-password" required></div>
- ${msg?`<div class="alert bad">${esc(msg)}</div>`:''}<button class="btn" id="l_b">Entrar</button></form>
- <p class="note">Não tem acesso? Peça ao responsável para criar seu usuário.</p></div>`;
+ ${msg?`<div class="alert ${ok?'':'bad'}">${esc(msg)}</div>`:''}<button class="btn" id="l_b">Entrar</button></form>
+ <p class="fine" style="margin-top:12px"><a href="#" id="l_esq">Esqueci minha senha</a> · <a href="#" id="l_new">Criar conta</a></p></div>`);
+ $('#l_esq').onclick=e=>{e.preventDefault();vEsqueci()};$('#l_new').onclick=e=>{e.preventDefault();vCadastro()};
  $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#l_b');b.disabled=true;b.innerHTML='<span class="spin"></span> Entrando';
   const {error}=await db.auth.signInWithPassword({email:$('#l_e').value.trim(),password:$('#l_p').value});
-  if(error){loginView('E-mail ou senha incorretos.');return} start()}}
+  if(error){vEntrar(errMsg(error.message));return} start()}}
+
+function vEsqueci(){showAuth(`<div class="card"><h2 style="font-size:22px;margin-bottom:12px">Recuperar senha</h2><form id="ef" class="form" style="grid-template-columns:1fr">
+ <div><label for="r_e">E-mail da conta</label><input id="r_e" type="email" required></div><button class="btn" id="r_b">Enviar link</button></form>
+ <p class="fine" style="margin-top:12px"><a href="#" id="r_v">Voltar</a></p></div>`);
+ $('#r_v').onclick=e=>{e.preventDefault();vEntrar()};
+ $('#ef').onsubmit=async e=>{e.preventDefault();$('#r_b').disabled=true;await db.auth.resetPasswordForEmail($('#r_e').value.trim(),{redirectTo:location.origin+location.pathname});
+  vEntrar('Se o e-mail tiver conta, enviamos um link para criar uma nova senha.',1)}}
+
+function vNovaSenha(){showAuth(`<div class="card"><h2 style="font-size:22px;margin-bottom:12px">Nova senha</h2><form id="nf" class="form" style="grid-template-columns:1fr">
+ <div><label for="n_p">Nova senha (mínimo 6 caracteres)</label><input id="n_p" type="password" autocomplete="new-password" minlength="6" required></div><button class="btn" id="n_b">Salvar senha</button></form></div>`);
+ $('#nf').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.updateUser({password:$('#n_p').value});if(error){toast(errMsg(error.message),1);return}toast('Senha alterada.');start()}}
+
+function vEmpresaNova(msg){const nome=(()=>{try{return localStorage.getItem('mi_nome')||''}catch{return ''}})()||USER?.user_metadata?.nome||'';
+ showAuth(`<span class="tw"><i>♥</i><i>♥</i><i>♥</i><img class="tico" src="tico.webp" alt="" style="width:120px"></span><div class="card"><h2 style="font-size:22px;margin-bottom:6px">Sua empresa</h2><p class="fine" style="margin:0 0 12px">Falta só isso para começar.</p>
+ <form id="ef" class="form" style="grid-template-columns:1fr">
+ <div><label for="e_n">Nome da empresa</label><input id="e_n" required placeholder="Como seus clientes conhecem você"></div>
+ <div><label for="e_w">WhatsApp da empresa (opcional)</label><input id="e_w" inputmode="tel" placeholder="(11) 99999-9999"></div>
+ ${msg?`<div class="alert bad">${esc(msg)}</div>`:''}<button class="btn green" id="e_b">Começar a usar</button></form>
+ <p class="fine" style="margin-top:12px">Foi convidado por uma empresa? Peça ao dono para convidar o e-mail <b>${esc(USER?.email||'')}</b> e entre de novo. · <a href="#" id="e_sair">Sair</a></p></div>`);
+ $('#e_sair').onclick=async e=>{e.preventDefault();await db.auth.signOut();vBemVindo()};
+ $('#ef').onsubmit=async e=>{e.preventDefault();$('#e_b').disabled=true;
+  const {error}=await db.rpc('criar_empresa',{p_nome:$('#e_n').value,p_whatsapp:phoneWa($('#e_w').value)||'',p_nome_usuario:nome});
+  if(error&&!/JA_TEM_EMPRESA/.test(error.message)){vEmpresaNova('Não foi possível criar a empresa. Tente de novo.');return} start()}}
+
+/* ----- carregar dados ----- */
+async function loadEmpresa(){
+ const m=await db.from('membros').select('*'); if(m.error)throw m.error; MEMBROS=m.data; EU=MEMBROS.find(x=>x.user_id===USER.id)||null;
+ if(!EU)return false;
+ const e=await db.from('empresas').select('*').eq('id',EU.empresa_id).maybeSingle(); if(e.error)throw e.error; EMP=e.data;
+ if(souDono()){const c=await db.from('equipe_convites').select('*');CONVITES=c.data||[]}else CONVITES=[];
+ return !!EMP}
 async function loadAll(){const res=await Promise.all(COLS.map(c=>db.from(c).select('id,data').limit(10000)));
  for(let i=0;i<COLS.length;i++){const {data,error}=res[i];if(error)throw error;S[COLS[i]]=data.map(r=>({id:r.id,...r.data}))}}
-let live=null;
+function marca(){$('#empNome').textContent=EMP.nome;$('#whoMail').textContent=USER.email;$('#sair').style.display='';
+ const c=$('#planoChip');c.style.display='';c.innerHTML=ehPro()?'Plano <b>Pro</b>':`Plano grátis · ${Math.min(S.clientes.length,LIMITE)}/${LIMITE} clientes`}
+
+let live=null, iniciando=false;
 async function start(){
- const {data:{session}}=await db.auth.getSession(); if(!session){loginView();return}
- $('#whoMail').textContent=session.user.email; $('#sair').style.display='';
- head('Carregando…'); $('#view').innerHTML='<div class="loading"><span class="spin"></span> Carregando clientes…</div>';
- timer=setTimeout(()=>{if(!S.ready)$('#banner').innerHTML='<div class="alert warn">O banco de dados está demorando para responder. Verifique sua conexão.</div>'},10000);
- try{await loadAll()}catch(e){clearTimeout(timer);head('Erro');$('#view').innerHTML='<div class="alert bad">Não foi possível ler os dados. Confira se o seu e-mail está na tabela "equipe" do Supabase e se os scripts SQL foram executados.</div>';return}
- const eq=await db.from('equipe').select('email').limit(1); if(!eq.error&&!eq.data.length){clearTimeout(timer);head('Sem acesso');$('#view').innerHTML='<div class="alert bad">Seu usuário entrou, mas o e-mail não está liberado na tabela "equipe". Peça ao responsável para incluir.</div>';return}
- clearTimeout(timer);$('#banner').innerHTML='';S.ready=true;route();
- if(!live)live=db.channel('crm').on('postgres_changes',{event:'*',schema:'public'},p=>{const col=p.table;if(!COLS.includes(col))return;
-  if(p.eventType==='DELETE'){S[col]=S[col].filter(x=>x.id!==p.old.id)}else{const r=p.new;const i=S[col].findIndex(x=>x.id===r.id);const row={id:r.id,...r.data};if(i>=0)S[col][i]=row;else S[col].push(row)} sched()}).subscribe();
-}
-$('#sair').onclick=async()=>{await db.auth.signOut();location.reload()};
+ if(iniciando)return; iniciando=true;
+ try{
+ const {data:{session}}=await db.auth.getSession(); if(!session){iniciando=false;S.ready=false;if(location.hash==='#privacidade')vPrivPublica();else vBemVindo();return}
+ USER=session.user;
+ showAuth(`${TICO}<p class="lead"><span class="spin"></span> Carregando…</p>`);
+ let tem=await loadEmpresa();
+ if(!tem){const r=await db.rpc('aceitar_convite',{p_nome_usuario:USER.user_metadata?.nome||null});if(r.data)tem=await loadEmpresa()}
+ if(!tem){iniciando=false;vEmpresaNova();return}
+ await loadAll();
+ showApp();S.ready=true;marca();route();paywallDiario();
+ if(!live)live=db.channel('crm').on('postgres_changes',{event:'*',schema:'public'},async p=>{const col=p.table;
+  if(col==='empresas'||col==='membros'){await loadEmpresa();marca();sched();return}
+  if(!COLS.includes(col))return;
+  if(p.eventType==='DELETE'){S[col]=S[col].filter(x=>x.id!==p.old.id)}else{const r=p.new;if(r.empresa_id!==EMP.id)return;const i=S[col].findIndex(x=>x.id===r.id);const row={id:r.id,...r.data};if(i>=0)S[col][i]=row;else S[col].push(row)} marca();sched()}).subscribe();
+ }catch(e){console.error(e);showAuth(`${TICO}<div class="card"><div class="alert bad">Não foi possível carregar seus dados. Verifique a internet e tente de novo.</div><button class="btn" id="x">Tentar de novo</button></div>`);$('#x').onclick=()=>{iniciando=false;start()}}
+ iniciando=false}
+$('#sair').onclick=async()=>{await db.auth.signOut();location.hash='';location.reload()};
+
+/* ----- plano pago ----- */
+function linkAssinar(){return STRIPE_LINK+'?client_reference_id='+encodeURIComponent(EMP.id)+'&prefilled_email='+encodeURIComponent(USER.email)}
+function blocoAssinar(){
+ if(NO_APP)return `<p class="note">A assinatura pelo Google Play estará disponível em breve neste aplicativo.</p>`;
+ return `<a class="btn green" style="width:100%;min-height:48px" href="${esc(linkAssinar())}" target="_blank" rel="noopener">Assinar por ${PRECO}/mês</a><p class="note">Pagamento seguro pela Stripe. Cancele quando quiser.</p>`}
+const BENEFICIOS=['Clientes ilimitados (no grátis são até 50)','Equipe: convide funcionários para usar com você','Todo o resto continua liberado'];
+function paywall(motivo){if(ehPro())return;
+ openDlg('VINKIE Pro',`<div class="paywall"><span class="tw"><i>♥</i><i>♥</i><i>♥</i><img class="tico" src="tico.webp" alt=""></span>
+ ${motivo==='limite'?`<div class="alert warn">Você chegou ao limite de ${LIMITE} clientes do plano grátis.</div>`:motivo==='equipe'?'<div class="alert warn">Convidar funcionários é do plano Pro.</div>':''}
+ <div class="price">${PRECO}<small> / mês</small></div><ul>${BENEFICIOS.map(b=>`<li>${b}</li>`).join('')}</ul><div style="margin-top:14px">${blocoAssinar()}</div></div>`,`<button class="btn ghost" data-close>Agora não</button>`)}
+function paywallDiario(){if(ehPro())return;const k='mi_pw_'+EMP.id,h=today();try{if(localStorage.getItem(k)===h)return;localStorage.setItem(k,h)}catch{}setTimeout(()=>paywall(),1200)}
+
+function vPlano(){head('Plano',ehPro()?'Você está no VINKIE Pro':'Você está no plano grátis');
+ const st=EMP.plano_status,ate=EMP.assinatura_ate;
+ $('#view').innerHTML=`<div class="grid g2" style="align-items:start"><div class="card paywall">
+ ${ehPro()?`<h2>VINKIE Pro ativo</h2><p>${EMP.plano_origem==='cortesia'?'Acesso Pro liberado como cortesia.':EMP.plano_origem==='google'?'Assinatura pelo Google Play.':'Assinatura pela Stripe.'}${ate?' Válido até '+fmtD(ate.slice(0,10))+'.':''}</p>
+ ${EMP.plano_origem==='stripe'?'<p class="note">Para cancelar ou trocar o cartão, use o link do recibo que a Stripe enviou para o seu e-mail.</p>':EMP.plano_origem==='google'?'<p class="note">Para cancelar, abra a Play Store → Pagamentos e assinaturas.</p>':''}`
+ :`<span class="tw"><i>♥</i><i>♥</i><i>♥</i><img class="tico" src="tico.webp" alt=""></span><div class="price">${PRECO}<small> / mês</small></div><ul>${BENEFICIOS.map(b=>`<li>${b}</li>`).join('')}</ul><div style="margin-top:14px">${blocoAssinar()}</div>`}</div>
+ <div class="card"><h2>Uso da sua conta</h2>${hbars([['Clientes',S.clientes.length],['Pessoas na equipe',MEMBROS.length]])}${ehPro()?'':`<p class="note">Plano grátis: até ${LIMITE} clientes e só 1 pessoa.</p>`}${st&&st!=='ativa'?`<p class="note">Situação da assinatura: ${esc(st)}</p>`:''}</div></div>`}
+function vAssOk(){head('Obrigado!','Assinatura recebida');
+ $('#view').innerHTML=`<div class="card paywall" style="max-width:520px"><span class="tw"><i>♥</i><i>♥</i><i>♥</i><img class="tico" src="tico.webp" alt=""></span><h2>${ehPro()?'Seu VINKIE Pro está ativo!':'Pagamento em confirmação'}</h2><p>${ehPro()?'Clientes ilimitados e equipe liberados.':'Assim que a Stripe confirmar o pagamento, o Pro é liberado aqui sozinho. Isso costuma levar poucos segundos.'}</p><a class="btn" href="#dashboard">Ir para o painel</a></div>`}
+
+/* ----- equipe ----- */
+function vEquipe(){head('Equipe',EMP.nome);
+ $('#view').innerHTML=`<div class="grid g2" style="align-items:start"><div class="card"><h2>Pessoas com acesso</h2><table><tbody>${MEMBROS.map(m=>`<tr><td>${esc(m.nome||m.email)}<div class="small muted">${esc(m.email||'')}</div></td><td>${m.papel==='dono'?'<span class="pill">Dono</span>':souDono()?`<button class="btn sm danger" data-rm="${esc(m.user_id)}">Remover</button>`:''}</td></tr>`).join('')}</tbody></table></div>
+ <div class="card"><h2>Convidar funcionário</h2>${!souDono()?'<p class="muted">Só o dono da conta convida pessoas.</p>':`<form id="inv" class="form" style="grid-template-columns:1fr"><div><label for="i_e">E-mail do funcionário</label><input id="i_e" type="email" required></div><button class="btn" id="i_b">Convidar</button></form>
+ <p class="note">Depois do convite, a pessoa baixa o VINKIE, toca em "Criar conta" com esse e-mail e já entra na sua empresa.</p>
+ ${CONVITES.length?`<h2 style="margin-top:16px">Convites pendentes</h2><table><tbody>${CONVITES.map(c=>`<tr><td>${esc(c.email)}</td><td><button class="btn sm ghost" data-cc="${esc(c.email)}">Cancelar</button></td></tr>`).join('')}</tbody></table>`:''}`}
+ ${ehPro()?'':'<div class="alert warn" style="margin-top:12px">Equipe é do plano Pro.</div>'}</div></div>`;
+ const f=$('#inv');if(f)f.onsubmit=async e=>{e.preventDefault();if(!ehPro()){paywall('equipe');return}
+  const {error}=await db.rpc('convidar',{p_email:$('#i_e').value});if(error){toast(/EMAIL_INVALIDO/.test(error.message)?'E-mail inválido.':/SO_PRO/.test(error.message)?'Equipe é do plano Pro.':'Não foi possível convidar.',1);return}
+  await loadEmpresa();toast('Convite registrado.');vEquipe()};
+ $('#view').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.rm)confirmDlg('Remover pessoa?','Ela perde o acesso aos clientes da empresa.',async()=>{await db.rpc('remover_membro',{p_user:b.dataset.rm});await loadEmpresa();vEquipe()});
+  if(b.dataset.cc){await db.rpc('cancelar_convite',{p_email:b.dataset.cc});await loadEmpresa();vEquipe()}}}
+
+/* ----- minha conta ----- */
+function vConta(){head('Minha conta',USER.email);
+ $('#view').innerHTML=`<div class="grid g2" style="align-items:start">${souDono()?`<div class="card"><h2>Dados da empresa</h2><form id="ce" class="form"><div class="full"><label for="ce_n">Nome da empresa</label><input id="ce_n" value="${esc(EMP.nome)}"></div><div class="full"><label for="ce_w">WhatsApp</label><input id="ce_w" inputmode="tel" value="${esc(EMP.whatsapp?fmtPhone(EMP.whatsapp):'')}"></div><button class="btn" id="ce_b">Salvar</button></form></div>`:''}
+ <div class="card"><h2>Acesso</h2><p>Você entrou como <b>${esc(USER.email)}</b> (${souDono()?'dono':'funcionário'} de ${esc(EMP.nome)}).</p><div class="row"><button class="btn ghost" id="c_out">Sair</button><a class="btn ghost" href="#privacidade">Política de Privacidade</a></div></div>
+ <div class="card" style="border-color:var(--bad)"><h2>Excluir minha conta</h2><p class="small">${souDono()?'Como você é o dono, isso apaga a empresa e <b>todos</b> os clientes, compras, orçamentos e registros dela, e remove o acesso de toda a equipe. Não dá para desfazer.':'Isso apaga seu login. Os dados da empresa continuam com o dono.'}${EMP.plano_origem==='stripe'||EMP.plano_origem==='google'?' Cancele a assinatura antes, para não continuar sendo cobrado.':''}</p><button class="btn danger" id="c_del">Excluir minha conta</button></div></div>`;
+ $('#c_out').onclick=()=>$('#sair').click();
+ const f=$('#ce');if(f)f.onsubmit=async e=>{e.preventDefault();const {error}=await db.rpc('atualizar_empresa',{p_nome:$('#ce_n').value,p_whatsapp:phoneWa($('#ce_w').value)||''});if(error){toast('Não foi possível salvar.',1);return}await loadEmpresa();marca();toast('Dados salvos.')};
+ $('#c_del').onclick=()=>{openDlg('Excluir conta',`<p>Para confirmar, digite <b>EXCLUIR</b>.</p><input id="d_t" autocomplete="off">`,`<button class="btn ghost" data-close>Cancelar</button><button class="btn danger" id="d_ok">Excluir para sempre</button>`);
+  $('#d_ok').onclick=async()=>{if($('#d_t').value.trim().toUpperCase()!=='EXCLUIR'){toast('Digite EXCLUIR para confirmar.',1);return}$('#d_ok').disabled=true;
+   const {error}=await db.rpc('excluir_minha_conta');if(error){toast('Não foi possível excluir. Tente de novo.',1);$('#d_ok').disabled=false;return}
+   try{localStorage.clear()}catch{}await db.auth.signOut();closeDlg();location.hash='';location.reload()}}}
+
+/* ----- política de privacidade ----- */
+function textoPriv(){return `<p class="small muted">Última atualização: 18/12/2026</p>
+<p>O VINKIE é um aplicativo para empresas organizarem o relacionamento com seus clientes. Esta política explica quais dados tratamos e por quê, conforme a Lei Geral de Proteção de Dados (LGPD).</p>
+<h3>Dados da sua conta</h3><p>Nome, e-mail, senha (guardada de forma criptografada pelo nosso provedor de login), nome e WhatsApp da empresa, e os registros de quem da equipe fez cada contato.</p>
+<h3>Dados que a empresa cadastra</h3><p>Nome, WhatsApp, histórico de compras, orçamentos, contatos e observações dos clientes da empresa. A empresa que usa o VINKIE é a controladora desses dados e é responsável por ter uma base legal para tratá-los. Nós apenas armazenamos e processamos esses dados para que o aplicativo funcione.</p>
+<h3>Pagamentos</h3><p>Assinaturas são processadas pela Stripe ou pelo Google Play. Não recebemos nem guardamos número de cartão.</p>
+<h3>Onde os dados ficam</h3><p>Em servidores do Supabase, com acesso restrito: cada empresa só vê os próprios dados, e só as pessoas que o dono da conta convidar.</p>
+<h3>Mensagens de WhatsApp</h3><p>O VINKIE não envia mensagens sozinho. Ele só abre o WhatsApp com um texto pronto, e quem envia é você.</p>
+<h3>Compartilhamento</h3><p>Não vendemos dados. Só compartilhamos com os fornecedores necessários para o serviço funcionar (hospedagem, login e pagamento) ou quando a lei exigir.</p>
+<h3>Seus direitos</h3><p>Você pode acessar, corrigir e exportar seus dados no próprio aplicativo, e excluir sua conta em <b>Minha conta → Excluir minha conta</b>. A exclusão do dono apaga a empresa e todos os dados dela.</p>
+${SUPORTE_EMAIL?`<h3>Contato</h3><p>${esc(SUPORTE_EMAIL)}</p>`:''}`}
+function vPriv(){head('Política de Privacidade','VINKIE');$('#view').innerHTML=`<div class="card" style="max-width:760px">${textoPriv()}</div>`}
+function vPrivPublica(voltar){showAuth(`<div class="card" style="max-height:80vh;overflow:auto"><h2 style="font-size:22px;margin-bottom:8px">Política de Privacidade</h2>${textoPriv()}<button class="btn" id="pv">Voltar</button></div>`);$('#pv').onclick=()=>{if(location.hash==='#privacidade')history.replaceState(null,'',location.pathname);(voltar||vBemVindo)()}}
+
+/* ----- início ----- */
 (()=>{
  drawNav();
- if(!SUPABASE_URL||!SUPABASE_KEY){head('Configuração pendente');$('#view').innerHTML='<div class="alert warn">Preencha SUPABASE_URL e SUPABASE_KEY no início do arquivo index.html (Supabase → Project Settings → API) e publique de novo.</div>';return}
- if(!window.supabase){head('Erro');$('#view').innerHTML='<div class="alert bad">Não foi possível carregar a biblioteca do Supabase. Verifique a internet.</div>';return}
- db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true}}); start();
+ if(!window.supabase){showAuth('<div class="card"><div class="alert bad">Não foi possível carregar. Verifique a internet e abra de novo.</div></div>');return}
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,detectSessionInUrl:true}});
+ db.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(vNovaSenha,0)});
+ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if(/type=recovery/.test(location.hash))return;
+ start();
 })();
 }
 </script>
+<script>document.addEventListener("click",e=>{const w=e.target.closest(".tw");if(!w)return;w.classList.remove("pulo");void w.offsetWidth;w.classList.add("pulo")})</script>
 </body>
 </html>
