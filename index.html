@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Madeireira Ideal — Relacionamento com Clientes</title>
-<meta name="claude:search" content="Sistema interno de relacionamento com clientes (CRM) de uma madeireira: painel com indicadores, cadastro de clientes com histórico de compras e orçamentos, central de pós-venda, campanha de avaliações no Google, programa de fidelidade Bronze, Prata e Gold, central de mensagens de WhatsApp com envio manual, clientes inativos e relatórios exportáveis. Visual de software SaaS em marrom escuro, grafite e bege.">
+<meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -20,6 +20,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -45,7 +46,7 @@ main{padding:26px clamp(14px,3vw,36px) 60px;max-width:1320px;width:100%}
 <aside id="side">
  <div class="brand"><div class="mark">MI</div><div><b>Madeireira Ideal</b><small>Relacionamento com clientes</small></div></div>
  <nav id="nav"></nav>
- <div class="who" id="who">Acesso restrito a quem foi convidado pelo responsável.</div>
+ <div class="who" id="who"><span id="whoMail">Acesso restrito à equipe.</span><br><button class="btn ghost sm" id="sair" style="margin-top:8px;color:#eadfce;border-color:#6b4a30;display:none">Sair</button></div>
 </aside>
 <div class="shade" id="shade"></div>
 <main id="main">
@@ -122,6 +123,10 @@ dialog[open]{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform
 
 <script>
 {
+/* ===== CONFIGURE AQUI (Supabase → Project Settings → API) ===== */
+const SUPABASE_URL = 'https://xfzzdjsmqtygkvkovkos.supabase.co';      // ex.: https://xxxx.supabase.co
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhmenpkanNtcXR5Z2t2a292a29zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1ODQxOTMsImV4cCI6MjExMzE2MDE5M30.ISKL87tVZjVUxDOCClZmfIl973pz-331CNH9-JDY908';      // chave pública "anon" (nunca a service_role)
+/* ================================================================ */
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COLS=['clientes','compras','orcamentos','contatos','convites','beneficios','modelos','config'];
 const S={ready:false,err:null}; COLS.forEach(c=>S[c]=[]);
@@ -177,13 +182,18 @@ const posPill=p=>({pendente:'<span class="pill warn">Pendente</span>','em-andame
 const cliName=id=>S.clientes.find(c=>c.id===id)?.nome||'(cliente removido)';
 
 /* ---------- Banco ---------- */
+const newId=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,'');
 async function save(col,id,data,merge){
  if(!db){toast('Banco de dados indisponível. Nada foi salvo.',1);throw new Error('no db')}
- const now=new Date().toISOString(); const ref=id?db.collection(col).doc(id):db.collection(col).doc();
- try{ if(merge){await ref.update({...data,atualizadoEm:now})} else {await ref.set({...data,criadoEm:data.criadoEm||now,atualizadoEm:now})} return ref.id;}
- catch(e){const m=e?.code==='quota_exceeded'?'O banco de dados está cheio. Exporte e remova registros antigos.':e?.code==='invalid_argument'?'Você não tem permissão para alterar dados.':'Não foi possível salvar. Tente de novo.';toast(m,1);throw e}
+ const now=new Date().toISOString(); id=id||newId();
+ let body; if(merge){const cur=S[col].find(x=>x.id===id); if(!cur){toast('Registro não encontrado.',1);throw new Error('nf')} const {id:_,...rest}=cur; body={...rest,...data,atualizadoEm:now}}
+ else body={...data,criadoEm:data.criadoEm||now,atualizadoEm:now};
+ const {error}=await db.from(col).upsert({id,data:body,atualizado_em:now});
+ if(error){toast(/row-level|permission|42501/i.test(error.message)?'Você não tem permissão para alterar dados. Peça ao responsável para incluir seu e-mail na equipe.':'Não foi possível salvar. Tente de novo.',1);throw error}
+ upsertLocal(col,id,body); return id;
 }
-async function del(col,id){try{await db.collection(col).doc(id).delete()}catch(e){toast('Não foi possível excluir.',1);throw e}}
+async function del(col,id){const {error}=await db.from(col).delete().eq('id',id); if(error){toast('Não foi possível excluir.',1);throw error} S[col]=S[col].filter(x=>x.id!==id); sched()}
+function upsertLocal(col,id,body){const i=S[col].findIndex(x=>x.id===id); const row={id,...body}; if(i>=0)S[col][i]=row; else S[col].push(row); sched()}
 
 /* ---------- Navegação ---------- */
 const ICO={dash:'M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z',cli:'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 21c0-4 4-6 8-6s8 2 8 6',pos:'M20 6 9 17l-5-5',ava:'m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',fid:'M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z',wa:'M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z',ina:'M12 7v5l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',rel:'M4 20V10m6 10V4m6 16v-7m4 7H2',imp:'M12 3v12m0 0-4-4m4 4 4-4M4 21h16',cfg:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 1-2-2V4h-4v2L9 8 7 7l-2 4 2 1v2l-2 1 2 4 2-1 2 2v2h4v-2l2-2 2 1 2-4-2-1z'};
@@ -491,7 +501,7 @@ function tabelas(){return {
  Avaliações:S.convites.map(x=>({Cliente:cliName(x.clienteId),Convite:fmtD(x.dataConvite),Avaliou:x.avaliacaoRecebida?'sim':'não',Data:fmtD(x.dataAvaliacao)})),
  Benefícios:S.beneficios.map(x=>({Cliente:cliName(x.clienteId),Data:fmtD(x.data),Tipo:x.tipo,Valor:x.valor||'',Motivo:x.motivo||'',Status:x.status,'Autorizado por':x.autorizadoPor||''}))}}
 const csvOf=rows=>{if(!rows.length)return '';const h=Object.keys(rows[0]);const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return '\ufeff'+[h.map(q).join(';'),...rows.map(r=>h.map(k=>q(r[k])).join(';'))].join('\n')};
-async function download(name,data,type){const dl=await claude?.use?.('downloads');if(!dl){toast('Download indisponível neste acesso.',1);return}try{await dl.save({filename:name,data:typeof data==='string'?new Blob([data],{type}):data});toast('Arquivo gerado.')}catch{toast('Download cancelado ou recusado.',1)}}
+function download(name,data,type){try{const b=typeof data==='string'?new Blob([data],{type}):data;const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Arquivo gerado.')}catch{toast('Não foi possível gerar o arquivo.',1)}}
 async function exportar(fmt){const T=tabelas(),dt=today();
  if(fmt==='csv'){await download('madeireira-ideal-clientes-'+dt+'.csv',csvOf(T.Clientes),'text/csv');return}
  toast('Gerando planilha…');
@@ -537,7 +547,7 @@ function vCfg(){const k=cfg();
  <div><label for="k_g">Gold a partir de (compras)</label><input id="k_g" type="number" min="1" value="${k.goldMinCompras}"></div>
  <div><label for="k_v">ou Gold a partir de (R$ em compras)</label><input id="k_v" type="number" min="0" value="${k.goldMinValor||''}"></div>
  <div><label for="k_a">Cliente ativo se teve contato nos últimos (dias)</label><input id="k_a" type="number" min="1" value="${k.ativoDias}"></div></form></div>
- <div class="card"><h2>Privacidade e LGPD</h2><ul class="small" style="padding-left:18px;margin:0"><li>Só acessa o sistema quem o responsável convidar pelo botão Compartilhar, com login.</li><li>Guarde apenas o necessário para o atendimento: nome, WhatsApp e histórico comercial. Não registre CPF, endereço completo ou dados bancários nas observações.</li><li>Se o cliente pedir para não receber mensagens, marque “Não quer receber mensagens” na ficha.</li><li>Na ficha de cada cliente há “Exportar dados” (direito de acesso) e “Excluir cliente” (direito de exclusão).</li></ul></div></div>
+ <div class="card"><h2>Privacidade e LGPD</h2><ul class="small" style="padding-left:18px;margin:0"><li>Só acessa quem tem usuário criado no Supabase (Authentication) e o e-mail incluído na tabela <b>equipe</b>. Quem sai da empresa: remova o e-mail da tabela e apague o usuário.</li><li>Guarde apenas o necessário para o atendimento: nome, WhatsApp e histórico comercial. Não registre CPF, endereço completo ou dados bancários nas observações.</li><li>Se o cliente pedir para não receber mensagens, marque “Não quer receber mensagens” na ficha.</li><li>Na ficha de cada cliente há “Exportar dados” (direito de acesso) e “Excluir cliente” (direito de exclusão).</li></ul></div></div>
  <div class="row" style="margin-top:14px"><button class="btn" id="k_s">Salvar configurações</button></div>`;
  $('#k_s').onclick=async()=>{const l=$('#k_l').value.trim();if(l&&!/^https:\/\//.test(l)){toast('O link precisa começar com https://',1);return}
   localStorage_set('responsavel',$('#k_r').value.trim());
@@ -547,18 +557,38 @@ function vCfg(){const k=cfg();
 }
 
 /* ---------- Inicialização ---------- */
-let timer, gotFresh=new Set(), render=null;
+let timer, render=null;
 const sched=()=>{cancelAnimationFrame(render);render=requestAnimationFrame(()=>{if(dlg.open)return;const y=scrollY;route();scrollTo(0,y)})};
 dlg.addEventListener('close',sched);
-(async()=>{
- drawNav(); head('Carregando…');
- timer=setTimeout(()=>{if(!S.ready){$('#banner').innerHTML='<div class="alert warn">O banco de dados está demorando para responder. Verifique sua conexão; os dados aparecem assim que ele responder.</div>'}},10000);
- db=await claude?.use?.('db');
- if(!db){clearTimeout(timer);head('Acesso indisponível');$('#view').innerHTML='<div class="alert bad">Não foi possível conectar ao banco de dados. Entre com sua conta Claude convidada pelo responsável e abra o sistema de novo.</div>';return}
- const user=await claude.use('user'); try{const cw=await user?.can?.('data.write');if(cw===false){canWrite=false;$('#banner').innerHTML='<div class="alert warn">Seu acesso é somente leitura. Peça ao responsável o nível Colaborador para registrar dados.</div>'}}catch{}
- for(const col of COLS){db.collection(col).onSnapshot(snap=>{S[col]=snap.docs.map(d=>({id:d.id,...d.data()}));if(!snap.metadata.fromCache)gotFresh.add(col);
-   if(!S.ready&&gotFresh.size===COLS.length){S.ready=true;clearTimeout(timer);if(!canWrite);else $('#banner').innerHTML=''}
-   if(S.ready)sched()},e=>{clearTimeout(timer);S.ready=true;$('#banner').innerHTML='<div class="alert bad">Erro ao ler os dados ('+esc(e?.code||'desconhecido')+'). Atualize a página. Se continuar, fale com o responsável.</div>';sched()})}
+function loginView(msg){head('Entrar','Acesso restrito à equipe da Madeireira Ideal');$('#actions').innerHTML='';
+ $('#view').innerHTML=`<div class="card" style="max-width:420px"><form id="lf" class="form" style="grid-template-columns:1fr">
+ <div><label for="l_e">E-mail</label><input id="l_e" type="email" autocomplete="username" required></div>
+ <div><label for="l_p">Senha</label><input id="l_p" type="password" autocomplete="current-password" required></div>
+ ${msg?`<div class="alert bad">${esc(msg)}</div>`:''}<button class="btn" id="l_b">Entrar</button></form>
+ <p class="note">Não tem acesso? Peça ao responsável para criar seu usuário.</p></div>`;
+ $('#lf').onsubmit=async e=>{e.preventDefault();const b=$('#l_b');b.disabled=true;b.innerHTML='<span class="spin"></span> Entrando';
+  const {error}=await db.auth.signInWithPassword({email:$('#l_e').value.trim(),password:$('#l_p').value});
+  if(error){loginView('E-mail ou senha incorretos.');return} start()}}
+async function loadAll(){const res=await Promise.all(COLS.map(c=>db.from(c).select('id,data').limit(10000)));
+ for(let i=0;i<COLS.length;i++){const {data,error}=res[i];if(error)throw error;S[COLS[i]]=data.map(r=>({id:r.id,...r.data}))}}
+let live=null;
+async function start(){
+ const {data:{session}}=await db.auth.getSession(); if(!session){loginView();return}
+ $('#whoMail').textContent=session.user.email; $('#sair').style.display='';
+ head('Carregando…'); $('#view').innerHTML='<div class="loading"><span class="spin"></span> Carregando clientes…</div>';
+ timer=setTimeout(()=>{if(!S.ready)$('#banner').innerHTML='<div class="alert warn">O banco de dados está demorando para responder. Verifique sua conexão.</div>'},10000);
+ try{await loadAll()}catch(e){clearTimeout(timer);head('Erro');$('#view').innerHTML='<div class="alert bad">Não foi possível ler os dados. Confira se o seu e-mail está na tabela "equipe" do Supabase e se os scripts SQL foram executados.</div>';return}
+ const eq=await db.from('equipe').select('email').limit(1); if(!eq.error&&!eq.data.length){clearTimeout(timer);head('Sem acesso');$('#view').innerHTML='<div class="alert bad">Seu usuário entrou, mas o e-mail não está liberado na tabela "equipe". Peça ao responsável para incluir.</div>';return}
+ clearTimeout(timer);$('#banner').innerHTML='';S.ready=true;route();
+ if(!live)live=db.channel('crm').on('postgres_changes',{event:'*',schema:'public'},p=>{const col=p.table;if(!COLS.includes(col))return;
+  if(p.eventType==='DELETE'){S[col]=S[col].filter(x=>x.id!==p.old.id)}else{const r=p.new;const i=S[col].findIndex(x=>x.id===r.id);const row={id:r.id,...r.data};if(i>=0)S[col][i]=row;else S[col].push(row)} sched()}).subscribe();
+}
+$('#sair').onclick=async()=>{await db.auth.signOut();location.reload()};
+(()=>{
+ drawNav();
+ if(!SUPABASE_URL||!SUPABASE_KEY){head('Configuração pendente');$('#view').innerHTML='<div class="alert warn">Preencha SUPABASE_URL e SUPABASE_KEY no início do arquivo index.html (Supabase → Project Settings → API) e publique de novo.</div>';return}
+ if(!window.supabase){head('Erro');$('#view').innerHTML='<div class="alert bad">Não foi possível carregar a biblioteca do Supabase. Verifique a internet.</div>';return}
+ db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true}}); start();
 })();
 }
 </script>
