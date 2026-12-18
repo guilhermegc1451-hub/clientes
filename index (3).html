@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Madeireira Ideal — Relacionamento com Clientes</title>
+<meta name="claude:search" content="Sistema interno de relacionamento com clientes (CRM) de uma madeireira: painel com indicadores, cadastro de clientes com histórico de compras e orçamentos, central de pós-venda, campanha de avaliações no Google, programa de fidelidade Bronze, Prata e Gold, central de mensagens de WhatsApp com envio manual, clientes inativos e relatórios exportáveis. Visual de software SaaS em marrom escuro, grafite e bege.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f0e8,#17130f);--panel:light-dark(#fffdf9,#211b16);--ink:light-dark(#26231f,#efe7dc);--muted:light-dark(#6f665c,#a99d8f);--line:light-dark(#e4dacb,#362c24);--brown:#2a1c13;--brown2:#3a281c;--wood:light-dark(#9a6a3c,#c99a69);--woodsoft:light-dark(#efe2d0,#3a2b1e);--ok:light-dark(#2f6b45,#7cc596);--warn:light-dark(#9a5b12,#e0a75b);--bad:light-dark(#a5342a,#ef8a7f);--gold:#b8892d;--silver:#8a8f95;--bronze:#9c6439}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 11px;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--wood);outline-offset:1px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{background:var(--brown);color:#eadfce;padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px}
+.brand{display:flex;gap:11px;align-items:center;padding:0 8px}
+.mark{width:38px;height:38px;border-radius:10px;background:repeating-linear-gradient(100deg,#8b5e34 0 5px,#a4733f 5px 9px,#7a5029 9px 12px);display:grid;place-items:center;font:700 17px "Inter Tight";color:#fff8ee}
+.brand b{display:block;font:700 15px "Inter Tight";color:#fff}.brand small{color:#bba58b;font-size:12px}
+nav{display:flex;flex-direction:column;gap:2px;overflow:auto}
+nav a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:#d8c9b5;text-decoration:none;font-weight:500;min-height:42px}
+nav a:hover{background:var(--brown2);color:#fff}nav a.on{background:#4a3424;color:#fff;box-shadow:inset 3px 0 0 #c99a69}
+nav svg{width:18px;height:18px;flex:none;opacity:.85}
+nav .n{margin-left:auto;background:#6b4a30;color:#fff;border-radius:20px;font-size:12px;padding:1px 8px}
+.who{margin-top:auto;font-size:12px;color:#bba58b;padding:0 8px;line-height:1.4}
+main{padding:26px clamp(14px,3vw,36px) 60px;max-width:1320px;width:100%}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.top h1{font-size:clamp(26px,3vw,36px)}.top p{margin:6px 0 0;color:var(--muted)}
+.btn.menu{display:none}.shade{display:none}
+@media(max-width:900px){.btn.menu{display:inline-flex;margin-bottom:10px}.app{grid-template-columns:1fr}aside{position:fixed;inset:0 auto 0 0;width:270px;z-index:30;transform:translateX(-100%);transition:transform .25s}aside.open{transform:none}.shade{position:fixed;inset:0;background:#0006;z-index:25;display:none}.shade.on{display:block}}
+</style>
+<div class="app">
+<aside id="side">
+ <div class="brand"><div class="mark">MI</div><div><b>Madeireira Ideal</b><small>Relacionamento com clientes</small></div></div>
+ <nav id="nav"></nav>
+ <div class="who" id="who">Acesso restrito a quem foi convidado pelo responsável.</div>
+</aside>
+<div class="shade" id="shade"></div>
+<main id="main">
+ <div class="top"><div><button class="btn ghost menu" id="menuBtn" aria-label="Abrir menu">☰ Menu</button><h1 id="title">Carregando…</h1><p id="sub"></p></div><div id="actions" class="row"></div></div>
+ <div id="banner"></div>
+ <div id="view"><div class="loading"><span class="spin"></span> Conectando ao banco de dados…</div></div>
+</main>
+</div>
+
+<style>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 15px;border-radius:9px;border:1px solid transparent;background:var(--btn);color:var(--btnink);cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
+:root{--btn:light-dark(#2a1c13,#c99a69);--btnink:light-dark(#fff,#1d140d)}
+.btn:hover{filter:brightness(1.12)}.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{background:var(--woodsoft)}
+.btn.wa{background:#1f7a4a;color:#fff}.btn.danger{background:transparent;color:var(--bad);border-color:currentColor}.btn.sm{min-height:34px;padding:5px 11px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h2{font-size:17px;margin-bottom:12px}.card h2 small{font:400 13px Inter;color:var(--muted);margin-left:6px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 16px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+.kpi:hover{transform:translateY(-2px);border-color:var(--wood)}
+.kpi span{display:block;font-size:13px;color:var(--muted)}.kpi b{display:block;font:700 30px "Inter Tight";margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .pill{display:inline-block;font-size:14px;margin-top:6px}.kpi.hi{background:var(--brown);border-color:var(--brown);color:#fff}.kpi.hi span{color:#d6c3a8}
+table{width:100%;border-collapse:collapse}
+th{font-weight:600;font-size:13px;color:var(--muted);text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr{transition:background .12s}tbody tr:hover{background:var(--woodsoft)}
+td a{color:inherit;font-weight:600}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600;background:var(--woodsoft);color:var(--ink);white-space:nowrap}
+.pill.bronze{background:#9c643922;color:var(--bronze)}.pill.prata{background:#8a8f9530;color:light-dark(#555b62,#c3c8ce)}.pill.gold{background:#b8892d2e;color:light-dark(#8a6210,#e6c070)}
+.pill.ok{background:#2f6b4522;color:var(--ok)}.pill.warn{background:#9a5b1222;color:var(--warn)}.pill.bad{background:#a5342a22;color:var(--bad)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}@media(max-width:1000px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+.empty{padding:30px 16px;text-align:center;color:var(--muted)}
+.loading{padding:40px;text-align:center;color:var(--muted)}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--wood);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(1turn)}}
+.alert{padding:12px 14px;border-radius:11px;margin-bottom:14px;border:1px solid var(--line);background:var(--panel)}
+.alert.warn{border-color:#9a5b1255;background:light-dark(#fbf1e3,#2c2113)}.alert.bad{border-color:#a5342a55;background:light-dark(#fbeceb,#2e1816)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:12px;color:var(--muted)}
+.bars i{display:block;width:100%;max-width:46px;background:linear-gradient(180deg,var(--wood),light-dark(#7a5029,#9a6a3c));border-radius:6px 6px 2px 2px;min-height:2px;animation:grow .6s ease-out both;transform-origin:bottom}
+.bars b{color:var(--ink);font-size:12px}
+@keyframes grow{from{transform:scaleY(0)}}
+.hbar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+.hbar div{height:10px;background:var(--woodsoft);border-radius:6px;overflow:hidden}.hbar div i{display:block;height:100%;background:var(--wood);border-radius:6px}
+.hbar b{text-align:right;font-variant-numeric:tabular-nums}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tabs button{background:none;border:0;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap;min-height:44px}
+.tabs button.on{color:var(--ink);border-color:var(--wood)}
+.tl{list-style:none;margin:0;padding:0}.tl li{padding:10px 0 10px 18px;border-left:2px solid var(--line);position:relative}
+.tl li::before{content:"";position:absolute;left:-6px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--wood)}
+.tl li.orc::before{background:var(--panel);border:2px solid var(--wood)}
+dl.info{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:8px 14px;margin:0}dl.info dt{color:var(--muted)}dl.info dd{margin:0}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}.form .full{grid-column:1/-1}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,94vw);background:var(--panel);color:var(--ink);box-shadow:0 20px 60px #0005}
+dialog::backdrop{background:#1a120c99}
+dialog header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+dialog header h3{font-size:18px}
+dialog .body{padding:18px 20px;max-height:70vh;overflow:auto}
+dialog footer{padding:14px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+dialog[open]{animation:pop .18s ease-out}@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+#toast{position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:8px;z-index:60}
+#toast div{background:var(--brown);color:#fff;padding:11px 16px;border-radius:10px;box-shadow:0 8px 24px #0004;animation:pop .2s}
+#toast div.err{background:#8e2b22}
+.chk{display:flex;gap:8px;align-items:center;color:var(--ink);font-size:14px}.chk input{width:auto}
+.note{font-size:12px;color:var(--muted);margin-top:6px}
+.tag{font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:1px 6px;margin-left:4px}
+</style>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dlg"><header><h3 id="dlgT"></h3><button class="btn ghost sm" data-close aria-label="Fechar">✕</button></header><div class="body" id="dlgB"></div><footer id="dlgF"></footer></dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLS=['clientes','compras','orcamentos','contatos','convites','beneficios','modelos','config'];
+const S={ready:false,err:null}; COLS.forEach(c=>S[c]=[]);
+let db=null, canWrite=true;
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const parseD=s=>{if(!s)return null;const m=String(s).match(/^(\d{4})-(\d{2})-(\d{2})/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const fmtD=s=>{const d=parseD(s);return d?pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear():'—'};
+const daysSince=s=>{const d=parseD(s);return d?Math.floor((parseD(today())-d)/864e5):null};
+const addDays=(s,n)=>{const d=parseD(s)||new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const money=v=>v==null||v===''||isNaN(v)?'—':Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const digits=s=>String(s||'').replace(/\D/g,'');
+const phoneWa=s=>{let d=digits(s);if(d.length===10||d.length===11)d='55'+d;return d};
+const fmtPhone=s=>{const d=digits(s);const m=d.match(/^55(\d{2})(\d{4,5})(\d{4})$/);return m?`(${m[1]}) ${m[2]}-${m[3]}`:(s||'—')};
+const first=n=>String(n||'').trim().split(/\s+/)[0]||'';
+const toast=(m,err)=>{const d=document.createElement('div');d.textContent=m;if(err)d.className='err';$('#toast').append(d);setTimeout(()=>d.remove(),3800)};
+
+const CFG_DEF={linkAvaliacao:'',prataMinCompras:2,goldMinCompras:4,goldMinValor:5000,ativoDias:90,posVendaApos:2,lojaNome:'Madeireira Ideal'};
+const cfg=()=>Object.assign({},CFG_DEF,(S.config.find(c=>c.id==='geral')||{}));
+const MODELOS_PADRAO=[
+ {id:'pos',tipo:'Pós-venda',nome:'Acompanhamento da entrega',texto:'Olá, {nome}! Aqui é da {loja}. Passando para saber se o material chegou certinho e se ficou tudo como você precisava. Qualquer ajuste, é só chamar por aqui.'},
+ {id:'agr',tipo:'Agradecimento',nome:'Obrigado pela compra',texto:'Olá, {nome}! Obrigado por comprar com a {loja}. Foi um prazer atender você. Quando precisar de madeira ou material para a obra, conte com a gente.'},
+ {id:'ava',tipo:'Avaliação',nome:'Convite para avaliar no Google',texto:'Olá, {nome}! Aqui é da {loja}. Se puder, conte como foi sua experiência com a gente no Google. Sua opinião sincera, seja ela qual for, ajuda a gente a melhorar: {link}'},
+ {id:'rea',tipo:'Reativação',nome:'Faz tempo que não conversamos',texto:'Olá, {nome}! Aqui é da {loja}. Faz um tempo que não falamos. Tem alguma obra ou reforma em vista? Se precisar de orçamento, é só mandar a lista por aqui.'},
+ {id:'orc',tipo:'Orçamento',nome:'Retorno de orçamento',texto:'Olá, {nome}! Aqui é da {loja}. Conseguiu ver o orçamento que enviamos? Se quiser ajustar medidas ou quantidades, posso refazer.'}];
+const modelos=()=>S.modelos.length?S.modelos:MODELOS_PADRAO;
+const fill=(t,c)=>String(t||'').replaceAll('{nome}',first(c?.nome)).replaceAll('{loja}',cfg().lojaNome).replaceAll('{link}',cfg().linkAvaliacao||'[link de avaliação não configurado]');
+
+/* ---------- Cálculos derivados ---------- */
+function stats(c){
+ const cp=S.compras.filter(x=>x.clienteId===c.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+ const orc=S.orcamentos.filter(x=>x.clienteId===c.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+ const ct=S.contatos.filter(x=>x.clienteId===c.id).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+ const valor=cp.reduce((s,x)=>s+(Number(x.valor)||0),0);
+ const ultimaCompra=cp[0]?.data||null;
+ const datas=[c.ultimoContato,ct[0]?.data?.slice(0,10),ultimaCompra,orc[0]?.data].filter(Boolean).sort();
+ const ultimoContato=datas[datas.length-1]||null;
+ const k=cfg(); let nivel='bronze';
+ if(cp.length>=k.goldMinCompras||(k.goldMinValor&&valor>=k.goldMinValor))nivel='gold';else if(cp.length>=k.prataMinCompras)nivel='prata';
+ if(c.nivelManual)nivel=c.nivelManual;
+ const produtos=[...new Set(cp.flatMap(x=>String(x.produtos||'').split(/[,;]+/).map(s=>s.trim()).filter(Boolean)))];
+ const ds=daysSince(ultimaCompra);
+ const posVenda=c.posVenda||(cp.length?'pendente':'nao-se-aplica');
+ return {cp,orc,ct,valor,ultimaCompra,ultimoContato,nivel,produtos,diasSemCompra:ds,
+  ativo:(daysSince(ultimoContato)??999)<=k.ativoDias, recorrente:cp.length>=2, posVenda,
+  precisaPos:posVenda==='pendente'&&cp.length>0&&!c.optOut,
+  orcPend:orc.filter(o=>(o.status||'pendente')==='pendente').length,
+  convite:S.convites.filter(x=>x.clienteId===c.id).sort((a,b)=>(b.dataConvite||'').localeCompare(a.dataConvite||''))[0]||null};
+}
+let ST=new Map(); const st=c=>ST.get(c.id)||stats(c); const recalc=()=>{ST=new Map(S.clientes.map(c=>[c.id,stats(c)]))};
+const nivelPill=n=>`<span class="pill ${n}">${{bronze:'Bronze',prata:'Prata',gold:'Gold'}[n]||n}</span>`;
+const posPill=p=>({pendente:'<span class="pill warn">Pendente</span>','em-andamento':'<span class="pill">Em andamento</span>',concluido:'<span class="pill ok">Concluído</span>','nao-se-aplica':'<span class="muted small">—</span>'}[p]||esc(p));
+const cliName=id=>S.clientes.find(c=>c.id===id)?.nome||'(cliente removido)';
+
+/* ---------- Banco ---------- */
+async function save(col,id,data,merge){
+ if(!db){toast('Banco de dados indisponível. Nada foi salvo.',1);throw new Error('no db')}
+ const now=new Date().toISOString(); const ref=id?db.collection(col).doc(id):db.collection(col).doc();
+ try{ if(merge){await ref.update({...data,atualizadoEm:now})} else {await ref.set({...data,criadoEm:data.criadoEm||now,atualizadoEm:now})} return ref.id;}
+ catch(e){const m=e?.code==='quota_exceeded'?'O banco de dados está cheio. Exporte e remova registros antigos.':e?.code==='invalid_argument'?'Você não tem permissão para alterar dados.':'Não foi possível salvar. Tente de novo.';toast(m,1);throw e}
+}
+async function del(col,id){try{await db.collection(col).doc(id).delete()}catch(e){toast('Não foi possível excluir.',1);throw e}}
+
+/* ---------- Navegação ---------- */
+const ICO={dash:'M3 13h8V3H3zm10 8h8V11h-8zM3 21h8v-6H3zm10-18v6h8V3z',cli:'M16 11a4 4 0 1 0-8 0 4 4 0 0 0 8 0zM4 21c0-4 4-6 8-6s8 2 8 6',pos:'M20 6 9 17l-5-5',ava:'m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z',fid:'M12 2 4 6v6c0 5 3.5 8.5 8 10 4.5-1.5 8-5 8-10V6z',wa:'M21 12a9 9 0 0 1-13.5 7.8L3 21l1.3-4.4A9 9 0 1 1 21 12z',ina:'M12 7v5l3 3M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z',rel:'M4 20V10m6 10V4m6 16v-7m4 7H2',imp:'M12 3v12m0 0-4-4m4 4 4-4M4 21h16',cfg:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 1-2-2V4h-4v2L9 8 7 7l-2 4 2 1v2l-2 1 2 4 2-1 2 2v2h4v-2l2-2 2 1 2-4-2-1z'};
+const PAGES=[['dashboard','Painel','dash'],['clientes','Clientes','cli'],['pos-venda','Pós-venda','pos'],['avaliacoes','Avaliações Google','ava'],['fidelidade','Fidelidade','fid'],['whatsapp','Central WhatsApp','wa'],['inativos','Clientes inativos','ina'],['relatorios','Relatórios','rel'],['importar','Importar dados','imp'],['configuracoes','Configurações','cfg']];
+function drawNav(){const h=(location.hash.slice(1)||'dashboard'); const cur=h.startsWith('cliente-')?'clientes':h;
+ const cnt={'pos-venda':S.clientes.filter(c=>st(c).precisaPos).length,'inativos':S.clientes.filter(c=>{const d=st(c).diasSemCompra;return d!=null&&d>=90}).length};
+ $('#nav').innerHTML=PAGES.map(([id,t,i])=>`<a href="#${id}" class="${cur===id?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICO[i]}"/></svg>${t}${cnt[id]?`<span class="n">${cnt[id]}</span>`:''}</a>`).join('')}
+function head(t,sub,act){$('#title').textContent=t;$('#sub').textContent=sub||'';$('#actions').innerHTML=act||''}
+const UI={}; // estado de filtros
+function route(){ $('#side').classList.remove('open');$('#shade').classList.remove('on'); drawNav();
+ if(!S.ready){return}
+ const h=location.hash.slice(1)||'dashboard'; recalc();
+ const v=$('#view'); try{
+ if(h.startsWith('cliente-'))return vCliente(h.slice(8));
+ ({dashboard:vDash,clientes:vClientes,'pos-venda':vPos,avaliacoes:vAva,fidelidade:vFid,whatsapp:vWa,inativos:vIna,relatorios:vRel,importar:vImp,configuracoes:vCfg}[h]||vDash)();
+ }catch(e){console.error(e);v.innerHTML=`<div class="alert bad">Ocorreu um erro ao montar esta tela. Atualize a página.</div>`}
+}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+$('#menuBtn').onclick=()=>{$('#side').classList.add('open');$('#shade').classList.add('on')};$('#shade').onclick=()=>{$('#side').classList.remove('open');$('#shade').classList.remove('on')};
+
+/* ---------- Gráficos ---------- */
+function months(n){const out=[];const d=new Date();d.setDate(1);for(let i=n-1;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);out.push(x.getFullYear()+'-'+pad(x.getMonth()+1))}return out}
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function bars(series){const max=Math.max(1,...series.map(s=>s[1]));return `<div class="bars">${series.map(([k,v])=>`<div><b>${v}</b><i style="height:${v/max*100}%"></i>${MES[+k.slice(5)-1]}</div>`).join('')}</div>`}
+function byMonth(list,field,n=6){const ms=months(n);return ms.map(m=>[m,list.filter(x=>(x[field]||'').slice(0,7)===m).length])}
+function hbars(rows){const max=Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,v])=>`<div class="hbar"><span>${esc(l)}</span><div><i style="width:${v/max*100}%"></i></div><b>${v}</b></div>`).join('')}
+
+/* ---------- Painel ---------- */
+function vDash(){
+ const C=S.clientes, s=C.map(st);
+ const k={total:C.length,ativos:s.filter(x=>x.ativo).length,rec:s.filter(x=>x.recorrente).length,vip:s.filter(x=>x.nivel==='gold').length,pos:s.filter(x=>x.precisaPos).length,ct:S.contatos.length,ava:S.convites.filter(x=>x.avaliacaoRecebida).length,orc:S.orcamentos.filter(o=>(o.status||'pendente')==='pendente').length,rea:s.filter(x=>x.diasSemCompra!=null&&x.diasSemCompra>=90).length};
+ head('Painel','Visão geral da carteira em '+fmtD(today()),`<a class="btn" href="#clientes" data-new>+ Novo cliente</a>`);
+ const kp=[['Clientes cadastrados',k.total,'clientes',1],['Clientes ativos',k.ativos,'clientes'],['Recorrentes',k.rec,'fidelidade'],['VIP (Gold)',k.vip,'fidelidade'],['Precisam de pós-venda',k.pos,'pos-venda'],['Contatos registrados',k.ct,'whatsapp'],['Avaliações recebidas',k.ava,'avaliacoes'],['Orçamentos pendentes',k.orc,'clientes'],['Para reativar',k.rea,'inativos']];
+ const prioridades=C.filter(c=>st(c).precisaPos).slice(0,6);
+ const orcs=S.orcamentos.filter(o=>(o.status||'pendente')==='pendente').sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,6);
+ const top=[...C].sort((a,b)=>st(b).cp.length-st(a).cp.length||st(b).valor-st(a).valor).filter(c=>st(c).cp.length).slice(0,6);
+ $('#view').innerHTML=`
+ ${!C.length?`<div class="alert warn">Nenhum cliente cadastrado ainda. Cadastre manualmente ou importe um CSV em <a href="#importar">Importar dados</a>.</div>`:''}
+ <div class="kpis">${kp.map(([l,v,h,hi])=>`<a class="kpi ${hi?'hi':''}" href="#${h}"><span>${l}</span><b>${v}</b></a>`).join('')}</div>
+ <div class="grid g2">
+  <div class="card"><h2>Novos clientes por mês <small>pela data do primeiro contato</small></h2>${bars(byMonth(C,'primeiroContato'))}</div>
+  <div class="card"><h2>Compras por mês <small>confirmadas e presumidas · orçamentos não entram</small></h2>${bars(byMonth(S.compras,'data'))}</div>
+  <div class="card"><h2>Pós-venda a fazer</h2>${prioridades.length?`<table><tbody>${prioridades.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a><div class="small muted">Última compra ${fmtD(st(c).ultimaCompra)}</div></td><td style="text-align:right"><button class="btn sm wa" data-wa="${esc(c.id)}" data-m="pos">Mensagem</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum pós-venda pendente.</div>'}</div>
+  <div class="card"><h2>Orçamentos aguardando resposta</h2>${orcs.length?`<table><tbody>${orcs.map(o=>`<tr><td><a href="#cliente-${esc(o.clienteId)}">${esc(cliName(o.clienteId))}</a><div class="small muted">${esc(o.produtos||'')}</div></td><td class="small muted">${fmtD(o.data)}</td><td style="text-align:right"><button class="btn sm ghost" data-wa="${esc(o.clienteId)}" data-m="orc">Retomar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum orçamento pendente.</div>'}</div>
+  <div class="card"><h2>Clientes por nível</h2>${hbars([['Gold',s.filter(x=>x.nivel==='gold').length],['Prata',s.filter(x=>x.nivel==='prata').length],['Bronze',s.filter(x=>x.nivel==='bronze').length]])}</div>
+  <div class="card"><h2>Quem mais compra</h2>${top.length?`<table><tbody>${top.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a></td><td>${st(c).cp.length} compra(s)</td><td>${nivelPill(st(c).nivel)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Sem compras registradas.</div>'}</div>
+ </div>`;
+}
+
+/* ---------- Clientes ---------- */
+function vClientes(){
+ head('Clientes',S.clientes.length+' cadastrados',`<button class="btn" id="novo">+ Novo cliente</button>`);
+ const f=UI.cli||(UI.cli={q:'',nivel:'',status:'',perfil:'',ord:'ultimo'});
+ $('#view').innerHTML=`<div class="filters"><input id="fq" placeholder="Buscar por nome, telefone, produto ou observação" value="${esc(f.q)}" aria-label="Buscar">
+ <select id="fn" aria-label="Nível"><option value="">Todos os níveis</option><option value="bronze">Bronze</option><option value="prata">Prata</option><option value="gold">Gold</option></select>
+ <select id="fs" aria-label="Situação"><option value="">Qualquer situação</option><option value="comprou">Já comprou</option><option value="so-orc">Só orçamento</option><option value="pos">Pós-venda pendente</option><option value="inativo">Sem compra há 90+ dias</option></select>
+ <select id="fp" aria-label="Perfil"><option value="">Todos os perfis</option><option>Profissional da construção</option><option>Pessoa física</option><option>Empresa</option></select>
+ <select id="fo" aria-label="Ordenar"><option value="ultimo">Contato mais recente</option><option value="nome">Nome A–Z</option><option value="compras">Mais compras</option></select></div>
+ <div class="card" style="padding:6px 10px"><div id="lista"></div></div>`;
+ [['fn','nivel'],['fs','status'],['fp','perfil'],['fo','ord']].forEach(([i,k])=>{$('#'+i).value=f[k];$('#'+i).onchange=e=>{f[k]=e.target.value;lista()}});
+ $('#fq').oninput=e=>{f.q=e.target.value;lista()}; $('#novo').onclick=()=>formCliente();
+ lista();
+ function lista(){
+  const q=f.q.toLowerCase().trim(), qd=digits(q);
+  let L=S.clientes.filter(c=>{const s=st(c);
+   if(q&&!(String(c.nome).toLowerCase().includes(q)||(qd.length>=3&&digits(c.whatsapp).includes(qd))||String(c.observacoes||'').toLowerCase().includes(q)||s.produtos.join(' ').toLowerCase().includes(q)||s.orc.some(o=>String(o.produtos||'').toLowerCase().includes(q))))return false;
+   if(f.nivel&&s.nivel!==f.nivel)return false; if(f.perfil&&c.perfil!==f.perfil)return false;
+   if(f.status==='comprou'&&!s.cp.length)return false; if(f.status==='so-orc'&&(s.cp.length||!s.orc.length))return false;
+   if(f.status==='pos'&&!s.precisaPos)return false; if(f.status==='inativo'&&!(s.diasSemCompra>=90))return false; return true});
+  L.sort(f.ord==='nome'?(a,b)=>String(a.nome).localeCompare(b.nome):f.ord==='compras'?(a,b)=>st(b).cp.length-st(a).cp.length:(a,b)=>(st(b).ultimoContato||'').localeCompare(st(a).ultimoContato||''));
+  $('#lista').innerHTML=L.length?`<table class="stack"><thead><tr><th>Cliente</th><th>WhatsApp</th><th>Compras</th><th>Orçamentos</th><th>Última compra</th><th>Último contato</th><th>Nível</th><th>Pós-venda</th></tr></thead><tbody>${L.map(c=>{const s=st(c);return `<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a>${c.perfil?`<div class="small muted">${esc(c.perfil)}</div>`:''}</td><td>${esc(fmtPhone(c.whatsapp))}</td><td>${s.cp.length}</td><td>${s.orc.length}${s.orcPend?` <span class="small muted">(${s.orcPend} pend.)</span>`:''}</td><td>${fmtD(s.ultimaCompra)}</td><td>${fmtD(s.ultimoContato)}</td><td>${nivelPill(s.nivel)}</td><td>${posPill(s.posVenda)}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty">${S.clientes.length?'Nenhum cliente encontrado com esses filtros.':'Nenhum cliente cadastrado.'}</div>`;
+ }
+}
+
+function vCliente(id){
+ const c=S.clientes.find(x=>x.id===id); if(!c){head('Cliente não encontrado');$('#view').innerHTML='<div class="alert warn">Este cliente não existe mais. <a href="#clientes">Voltar para a lista</a>.</div>';return}
+ const s=st(c); UI.tab=UI.tab||'hist';
+ head(c.nome,`${fmtPhone(c.whatsapp)} · cliente desde ${fmtD(c.primeiroContato)}`,`<button class="btn wa" id="cwa">WhatsApp</button><button class="btn ghost" id="ced">Editar</button><a class="btn ghost" href="#clientes">Voltar</a>`);
+ const hist=[...s.cp.map(x=>({...x,k:'compra'})),...s.orc.map(x=>({...x,k:'orc'}))].sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+ $('#view').innerHTML=`
+ ${c.optOut?'<div class="alert warn">Este cliente pediu para não receber mensagens. Ele não aparece nas listas de campanha.</div>':''}
+ ${s.precisaPos?'<div class="alert warn">Pós-venda pendente para a última compra.</div>':''}
+ ${c.insatisfeito?'<div class="alert bad">Cliente marcado como insatisfeito. Precisa de atenção.</div>':''}
+ <div class="kpis"><div class="kpi"><span>Compras (confirmadas + presumidas)</span><b>${s.cp.length}</b></div><div class="kpi"><span>Orçamentos</span><b>${s.orc.length}</b></div><div class="kpi"><span>Valor registrado</span><b style="font-size:22px">${s.valor?money(s.valor):'—'}</b></div><div class="kpi"><span>Nível</span><b style="font-size:22px">${nivelPill(s.nivel)}</b></div></div>
+ <div class="grid g2" style="align-items:start">
+ <div class="card"><div class="tabs" role="tablist">${[['hist','Histórico'],['contatos','Contatos'],['beneficios','Benefícios']].map(([k,t])=>`<button data-tab="${k}" class="${UI.tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tabc"></div></div>
+ <div class="card"><h2>Dados do cliente</h2><dl class="info">
+  <dt>WhatsApp</dt><dd>${esc(fmtPhone(c.whatsapp))}</dd><dt>Perfil</dt><dd>${esc(c.perfil||'—')}</dd>
+  <dt>Primeiro contato</dt><dd>${fmtD(c.primeiroContato)}</dd><dt>Última compra</dt><dd>${fmtD(s.ultimaCompra)}</dd><dt>Último contato</dt><dd>${fmtD(s.ultimoContato)}</dd>
+  <dt>Produtos comprados</dt><dd>${s.produtos.length?esc(s.produtos.join(', ')):'—'}</dd>
+  <dt>Pós-venda</dt><dd>${posPill(s.posVenda)}</dd><dt>Próximo contato</dt><dd>${fmtD(c.proximoContato)}</dd>
+  <dt>Avaliação Google</dt><dd>${s.convite?(s.convite.avaliacaoRecebida?'<span class="pill ok">Avaliou</span>':'Convidado em '+fmtD(s.convite.dataConvite)):'Não convidado'}</dd>
+  <dt>Observações</dt><dd style="white-space:pre-wrap">${esc(c.observacoes||'—')}</dd>
+  <dt>Origem dos dados</dt><dd class="small">${esc(c.origem||'—')}<br><span class="muted">Atualizado em ${c.atualizadoEm?fmtD(c.atualizadoEm.slice(0,10)):'—'}</span></dd></dl>
+  <div class="row" style="margin-top:16px"><button class="btn sm" id="addC">+ Compra</button><button class="btn sm ghost" id="addO">+ Orçamento</button><button class="btn sm ghost" id="addB">+ Benefício</button><button class="btn sm ghost" id="expC">Exportar dados (LGPD)</button><button class="btn sm danger" id="delC">Excluir cliente</button></div>
+ </div></div>`;
+ const tab=()=>{const t=UI.tab;document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  $('#tabc').innerHTML=t==='hist'?(hist.length?`<ul class="tl">${hist.map(x=>`<li class="${x.k==='orc'?'orc':''}"><div class="row" style="justify-content:space-between"><b>${x.k==='compra'?(x.confirmacao==='presumida'?'Compra (presumida)':'Compra confirmada'):'Orçamento'}</b><span class="small muted">${fmtD(x.data)}</span></div><div>${esc(x.produtos||'Produtos não informados')}</div><div class="small muted">${x.valor?money(x.valor)+' · ':''}${x.k==='orc'?'Status: '+esc(x.status||'pendente')+' · ':''}${x.confirmacao==='presumida'?'Presumida pela conversa, sem comprovante · ':''}${esc(x.obs||'')}</div><div class="row" style="margin-top:6px">${x.k==='orc'&&(x.status||'pendente')==='pendente'?`<button class="btn sm ghost" data-conv="${esc(x.id)}">Virou venda</button><button class="btn sm ghost" data-perd="${esc(x.id)}">Perdido</button>`:''}<button class="btn sm ghost" data-ed="${x.k}:${esc(x.id)}">Editar</button></div></li>`).join('')}</ul><p class="note">Círculo cheio = compra. Círculo vazado = orçamento. Compra presumida = a conversa indica a venda, mas não há comprovante.</p>`:'<div class="empty">Sem compras ou orçamentos registrados.</div>')
+  :t==='contatos'?(s.ct.length?`<ul class="tl">${s.ct.map(x=>`<li><div class="row" style="justify-content:space-between"><b>${esc(x.tipo)}</b><span class="small muted">${fmtD(x.data)}</span></div><div class="small" style="white-space:pre-wrap">${esc(x.mensagem||'')}</div>${x.resposta?`<div class="small"><b>Resposta:</b> ${esc(x.resposta)}</div>`:''}<div class="small muted">${esc(x.status||'')}${x.responsavel?' · por '+esc(x.responsavel):''}</div></li>`).join('')}</ul>`:'<div class="empty">Nenhum contato registrado.</div>')
+  :(()=>{const b=S.beneficios.filter(x=>x.clienteId===c.id);return b.length?`<table><tbody>${b.map(x=>`<tr><td>${esc(x.tipo)} ${x.valor?'· '+esc(x.valor):''}<div class="small muted">${esc(x.motivo||'')}</div></td><td class="small">${fmtD(x.data)}<br>${esc(x.status)}${x.autorizadoPor?' por '+esc(x.autorizadoPor):''}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum benefício registrado.</div>'})();
+ };
+ tab(); document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{UI.tab=b.dataset.tab;tab()});
+ $('#cwa').onclick=()=>waDialog(c.id); $('#ced').onclick=()=>formCliente(c); $('#addC').onclick=()=>formHist('compra',c.id); $('#addO').onclick=()=>formHist('orc',c.id); $('#addB').onclick=()=>formBenef(c.id);
+ $('#delC').onclick=()=>confirmDlg(`Excluir ${c.nome}?`,'Apaga o cliente e todo o histórico dele (compras, orçamentos, contatos, convites e benefícios). Não dá para desfazer.',async()=>{for(const col of ['compras','orcamentos','contatos','convites','beneficios'])for(const x of S[col].filter(x=>x.clienteId===c.id))await del(col,x.id);await del('clientes',c.id);toast('Cliente excluído.');location.hash='clientes'});
+ $('#expC').onclick=()=>{const data={cliente:c,compras:s.cp,orcamentos:s.orc,contatos:s.ct,convites:S.convites.filter(x=>x.clienteId===c.id),beneficios:S.beneficios.filter(x=>x.clienteId===c.id)};download('dados-'+digits(c.whatsapp||c.id)+'.json',JSON.stringify(data,null,2),'application/json')};
+ $('#tabc').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.conv){const o=S.orcamentos.find(x=>x.id===b.dataset.conv);await save('orcamentos',o.id,{status:'aprovado'},1);await save('compras',null,{clienteId:c.id,data:today(),produtos:o.produtos||'',valor:o.valor??null,confirmacao:'confirmada',origem:'Convertido de orçamento de '+fmtD(o.data),obs:''});await save('clientes',c.id,{posVenda:'pendente'},1);toast('Venda registrada.')}
+  if(b.dataset.perd){await save('orcamentos',b.dataset.perd,{status:'perdido'},1);toast('Orçamento marcado como perdido.')}
+  if(b.dataset.ed){const [k,i]=b.dataset.ed.split(':');formHist(k,c.id,S[k==='compra'?'compras':'orcamentos'].find(x=>x.id===i))}};
+}
+
+function formCliente(c){
+ const n=!c; c=c||{};
+ openDlg(n?'Novo cliente':'Editar cliente',`<form class="form" id="fc">
+ <div class="full"><label for="c_nome">Nome *</label><input id="c_nome" required value="${esc(c.nome||'')}"></div>
+ <div><label for="c_wa">WhatsApp *</label><input id="c_wa" inputmode="tel" required placeholder="(11) 99999-9999" value="${esc(c.whatsapp?fmtPhone(c.whatsapp):'')}"></div>
+ <div><label for="c_pc">Primeiro contato</label><input id="c_pc" type="date" value="${esc(c.primeiroContato||today())}"></div>
+ <div><label for="c_pf">Perfil</label><select id="c_pf"><option value="">—</option>${['Profissional da construção','Pessoa física','Empresa'].map(p=>`<option ${c.perfil===p?'selected':''}>${p}</option>`).join('')}</select></div>
+ <div><label for="c_nv">Nível (manual)</label><select id="c_nv"><option value="">Automático pelos critérios</option>${['bronze','prata','gold'].map(p=>`<option value="${p}" ${c.nivelManual===p?'selected':''}>${p[0].toUpperCase()+p.slice(1)}</option>`).join('')}</select></div>
+ <div><label for="c_pv">Pós-venda</label><select id="c_pv">${[['','Automático'],['pendente','Pendente'],['em-andamento','Em andamento'],['concluido','Concluído'],['nao-se-aplica','Não se aplica']].map(([v,t])=>`<option value="${v}" ${(c.posVenda||'')===v?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div><label for="c_px">Próximo contato</label><input id="c_px" type="date" value="${esc(c.proximoContato||'')}"></div>
+ <div class="full"><label for="c_ob">Observações</label><textarea id="c_ob" rows="3">${esc(c.observacoes||'')}</textarea></div>
+ <label class="chk full"><input type="checkbox" id="c_ins" ${c.insatisfeito?'checked':''}> Cliente insatisfeito (precisa de atenção)</label>
+ <label class="chk full"><input type="checkbox" id="c_opt" ${c.optOut?'checked':''}> Não quer receber mensagens (LGPD)</label></form>`,
+ `<button class="btn ghost" data-close>Cancelar</button><button class="btn" id="sv">Salvar</button>`);
+ $('#sv').onclick=async()=>{const nome=$('#c_nome').value.trim(), wa=phoneWa($('#c_wa').value);
+  if(!nome||wa.length<12){toast('Preencha nome e um WhatsApp válido com DDD.',1);return}
+  const dup=S.clientes.find(x=>phoneWa(x.whatsapp)===wa&&x.id!==c.id); if(dup){toast('Já existe um cliente com esse WhatsApp: '+dup.nome,1);return}
+  const data={nome,whatsapp:wa,primeiroContato:$('#c_pc').value||today(),perfil:$('#c_pf').value,nivelManual:$('#c_nv').value||null,posVenda:$('#c_pv').value||null,proximoContato:$('#c_px').value||null,observacoes:$('#c_ob').value.trim(),insatisfeito:$('#c_ins').checked,optOut:$('#c_opt').checked};
+  const b=$('#sv');b.disabled=true;b.innerHTML='<span class="spin"></span> Salvando';
+  try{ if(n){const id=await save('clientes',null,{...data,origem:'Cadastro manual'});closeDlg();toast('Cliente cadastrado.');location.hash='cliente-'+id}
+   else{await save('clientes',c.id,data,1);closeDlg();toast('Alterações salvas.')}}catch{b.disabled=false;b.textContent='Salvar'}};
+}
+function formHist(k,cid,x){x=x||{}; const orc=k==='orc';
+ openDlg((x.id?'Editar ':'Registrar ')+(orc?'orçamento':'compra concluída'),`<form class="form">
+ <div><label for="h_d">Data</label><input id="h_d" type="date" value="${esc(x.data||today())}"></div>
+ <div><label for="h_v">Valor (R$, opcional)</label><input id="h_v" inputmode="decimal" value="${x.valor??''}"></div>
+ <div class="full"><label for="h_p">Produtos (separe por vírgula)</label><textarea id="h_p" rows="2">${esc(x.produtos||'')}</textarea></div>
+ ${orc?`<div><label for="h_s">Status</label><select id="h_s">${['pendente','aprovado','perdido'].map(v=>`<option ${x.status===v?'selected':''}>${v}</option>`).join('')}</select></div>`:`<div><label for="h_c">Confirmação</label><select id="h_c"><option value="confirmada">Confirmada</option><option value="presumida" ${x.confirmacao==='presumida'?'selected':''}>Presumida</option></select></div>`}
+ <div class="full"><label for="h_o">Observação</label><input id="h_o" value="${esc(x.obs||'')}"></div></form>
+ ${orc?'<p class="note">Orçamento não conta como venda. Quando o cliente fechar, use “Virou venda”.</p>':''}`,
+ `${x.id?'<button class="btn danger" id="hx">Excluir</button>':''}<button class="btn ghost" data-close>Cancelar</button><button class="btn" id="hs">Salvar</button>`);
+ $('#hs').onclick=async()=>{const v=$('#h_v').value.replace(/\./g,'').replace(',','.');const d={clienteId:cid,data:$('#h_d').value||today(),valor:v===''?null:Number(v),produtos:$('#h_p').value.trim(),obs:$('#h_o').value.trim()};
+  if(d.valor!=null&&isNaN(d.valor)){toast('Valor inválido.',1);return}
+  if(orc)d.status=$('#h_s').value;else d.confirmacao=$('#h_c').value;
+  const col=orc?'orcamentos':'compras';
+  if(x.id)await save(col,x.id,d,1);else{await save(col,null,{...d,origem:'Registro manual'});if(!orc)await save('clientes',cid,{posVenda:'pendente'},1)}
+  closeDlg();toast('Registro salvo.')};
+ if(x.id)$('#hx').onclick=async()=>{await del(orc?'orcamentos':'compras',x.id);closeDlg();toast('Registro excluído.')};
+}
+
+/* ---------- Diálogos ---------- */
+const dlg=$('#dlg');
+function openDlg(t,b,f){$('#dlgT').textContent=t;$('#dlgB').innerHTML=b;$('#dlgF').innerHTML=f||'';dlg.showModal()}
+function closeDlg(){dlg.close()}
+dlg.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===dlg)closeDlg()});
+function confirmDlg(t,msg,fn){openDlg(t,`<p>${esc(msg)}</p>`,`<button class="btn ghost" data-close>Cancelar</button><button class="btn danger" id="okc">Confirmar</button>`);$('#okc').onclick=async()=>{$('#okc').disabled=true;try{await fn();closeDlg()}catch{$('#okc').disabled=false}}}
+
+/* ---------- WhatsApp (envio manual) ---------- */
+const tipoDe={pos:'Pós-venda',agr:'Agradecimento',ava:'Avaliação',rea:'Reativação',orc:'Orçamento'};
+function waDialog(cid,mid){const c=S.clientes.find(x=>x.id===cid);if(!c)return; const ms=modelos(); let m=ms.find(x=>x.id===mid)||ms.find(x=>x.tipo===tipoDe[mid])||ms[0];
+ openDlg('Mensagem para '+c.nome,`${c.optOut?'<div class="alert warn">Este cliente pediu para não receber mensagens.</div>':''}
+ <label for="w_m">Modelo</label><select id="w_m">${ms.map(x=>`<option value="${esc(x.id)}" ${x.id===m.id?'selected':''}>${esc(x.tipo)} — ${esc(x.nome)}</option>`).join('')}</select>
+ <label for="w_t" style="margin-top:12px">Revise a mensagem antes de abrir o WhatsApp</label><textarea id="w_t" rows="6"></textarea>
+ <p class="note">O WhatsApp abre com o texto pronto. Você confere e envia por lá. Nada é enviado automaticamente.</p>
+ <label class="chk" style="margin-top:8px"><input type="checkbox" id="w_r" checked> Registrar este contato no histórico</label>`,
+ `<button class="btn ghost" data-close>Cancelar</button><a class="btn wa" id="w_go" target="_blank" rel="noopener">Abrir WhatsApp</a>`);
+ const upd=()=>{$('#w_go').href='https://wa.me/'+phoneWa(c.whatsapp)+'?text='+encodeURIComponent($('#w_t').value)};
+ const set=()=>{m=ms.find(x=>x.id===$('#w_m').value);$('#w_t').value=fill(m.texto,c);upd()}; set();
+ $('#w_m').onchange=set;$('#w_t').oninput=upd;
+ $('#w_go').onclick=async()=>{if(!$('#w_r').checked){closeDlg();return}
+  const tipo=m.tipo; await save('contatos',null,{clienteId:c.id,data:new Date().toISOString(),tipo,mensagem:$('#w_t').value,resposta:'',status:'enviado',responsavel:localStorage_get('responsavel')});
+  const patch={ultimoContato:today()}; if(tipo==='Pós-venda'&&st(c).posVenda==='pendente')patch.posVenda='em-andamento';
+  await save('clientes',c.id,patch,1);
+  if(tipo==='Avaliação')await save('convites',null,{clienteId:c.id,dataConvite:today(),avaliacaoRecebida:false,dataAvaliacao:null});
+  closeDlg();toast('Contato registrado.')};
+}
+function localStorage_get(k){try{return localStorage.getItem('mi_'+k)||''}catch{return ''}}
+function localStorage_set(k,v){try{localStorage.setItem('mi_'+k,v)}catch{}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wa]');if(b){e.preventDefault();waDialog(b.dataset.wa,b.dataset.m)} if(e.target.closest('[data-new]')){e.preventDefault();formCliente()}});
+
+/* ---------- Pós-venda ---------- */
+function vPos(){
+ head('Central de pós-venda','Acompanhe quem comprou e registre cada conversa');
+ const pend=S.clientes.filter(c=>st(c).precisaPos), and=S.clientes.filter(c=>st(c).posVenda==='em-andamento'), ins=S.clientes.filter(c=>c.insatisfeito);
+ const agenda=S.clientes.filter(c=>c.proximoContato).sort((a,b)=>a.proximoContato.localeCompare(b.proximoContato));
+ const tb=(L,acts)=>L.length?`<table class="stack"><thead><tr><th>Cliente</th><th>Última compra</th><th>Produtos</th><th>Ações</th></tr></thead><tbody>${L.map(c=>{const s=st(c);return `<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a></td><td>${fmtD(s.ultimaCompra)}</td><td class="small">${esc(s.cp[0]?.produtos||'—')}</td><td><div class="row">${acts(c)}</div></td></tr>`}).join('')}</tbody></table>`:'<div class="empty">Ninguém nesta lista.</div>';
+ const A=c=>`<button class="btn sm wa" data-wa="${esc(c.id)}" data-m="pos">Mensagem</button><button class="btn sm ghost" data-resp="${esc(c.id)}">Registrar resposta</button><button class="btn sm ghost" data-ok="${esc(c.id)}">Concluir</button>`;
+ $('#view').innerHTML=`<div class="kpis"><div class="kpi hi"><span>Pendentes</span><b>${pend.length}</b></div><div class="kpi"><span>Em andamento</span><b>${and.length}</b></div><div class="kpi"><span>Insatisfeitos</span><b>${ins.length}</b></div><div class="kpi"><span>Contatos agendados</span><b>${agenda.length}</b></div></div>
+ ${ins.length?`<div class="card" style="margin-bottom:14px;border-color:var(--bad)"><h2>Precisam de atenção</h2>${tb(ins,A)}</div>`:''}
+ <div class="grid"><div class="card"><h2>Aguardando pós-venda</h2>${tb(pend,A)}</div><div class="card"><h2>Mensagem enviada, aguardando retorno</h2>${tb(and,A)}</div>
+ <div class="card"><h2>Próximos contatos agendados</h2>${agenda.length?`<table><tbody>${agenda.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a></td><td>${fmtD(c.proximoContato)} ${c.proximoContato<today()?'<span class="pill bad">Atrasado</span>':''}</td><td style="text-align:right"><button class="btn sm ghost" data-wa="${esc(c.id)}">Mensagem</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum contato agendado.</div>'}</div></div>`;
+ $('#view').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ok){await save('clientes',b.dataset.ok,{posVenda:'concluido',insatisfeito:false},1);toast('Pós-venda concluído.')}
+  if(b.dataset.resp)respDlg(b.dataset.resp)};
+}
+function respDlg(cid){const c=S.clientes.find(x=>x.id===cid);
+ openDlg('Resposta de '+c.nome,`<form class="form"><div class="full"><label for="r_t">O que o cliente respondeu</label><textarea id="r_t" rows="4"></textarea></div>
+ <div><label for="r_s">Satisfação</label><select id="r_s"><option value="ok">Satisfeito</option><option value="neutro">Neutro</option><option value="ins">Insatisfeito</option></select></div>
+ <div><label for="r_p">Agendar próximo contato</label><input id="r_p" type="date"></div>
+ <label class="chk full"><input type="checkbox" id="r_c"> Concluir o pós-venda</label></form>`,`<button class="btn ghost" data-close>Cancelar</button><button class="btn" id="r_sv">Salvar</button>`);
+ $('#r_sv').onclick=async()=>{const t=$('#r_t').value.trim(),sat=$('#r_s').value;
+  await save('contatos',null,{clienteId:cid,data:new Date().toISOString(),tipo:'Resposta do cliente',mensagem:'',resposta:t,status:sat==='ins'?'insatisfeito':'respondido',responsavel:localStorage_get('responsavel')});
+  await save('clientes',cid,{ultimoContato:today(),insatisfeito:sat==='ins',proximoContato:$('#r_p').value||null,posVenda:$('#r_c').checked?'concluido':(st(c).posVenda==='nao-se-aplica'?'nao-se-aplica':'em-andamento')},1);
+  closeDlg();toast('Resposta registrada.')};
+}
+
+/* ---------- Avaliações ---------- */
+function vAva(){
+ const k=cfg(); head('Campanha de avaliações Google','Convites para avaliações espontâneas e sinceras');
+ const eleg=S.clientes.filter(c=>{const s=st(c);return s.cp.length&&!s.convite&&!c.optOut&&!c.insatisfeito});
+ const conv=S.convites.slice().sort((a,b)=>(b.dataConvite||'').localeCompare(a.dataConvite||''));
+ const rec=conv.filter(x=>x.avaliacaoRecebida).length;
+ $('#view').innerHTML=`${k.linkAvaliacao?'':'<div class="alert warn">Configure o link oficial de avaliação da Madeireira Ideal em <a href="#configuracoes">Configurações</a> antes de enviar convites.</div>'}
+ <div class="alert">Os convites pedem uma opinião sincera, positiva ou negativa. Nunca ofereça desconto, brinde ou vantagem em troca de avaliação: isso fere as regras do Google e o Código de Defesa do Consumidor.</div>
+ <div class="kpis"><div class="kpi hi"><span>Elegíveis</span><b>${eleg.length}</b></div><div class="kpi"><span>Convites enviados</span><b>${conv.length}</b></div><div class="kpi"><span>Avaliações confirmadas</span><b>${rec}</b></div><div class="kpi"><span>Taxa de retorno</span><b>${conv.length?Math.round(rec/conv.length*100)+'%':'—'}</b></div></div>
+ <div class="grid g2" style="align-items:start"><div class="card"><h2>Elegíveis para convite <small>já compraram e ainda não foram convidados</small></h2>${eleg.length?`<table><tbody>${eleg.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a><div class="small muted">Última compra ${fmtD(st(c).ultimaCompra)}</div></td><td style="text-align:right"><button class="btn sm wa" data-wa="${esc(c.id)}" data-m="ava" ${k.linkAvaliacao?'':'disabled'}>Convidar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum cliente elegível agora.</div>'}<p class="note">Clientes insatisfeitos ficam de fora até o atendimento ser resolvido.</p></div>
+ <div class="card"><h2>Convites enviados</h2>${conv.length?`<table><tbody>${conv.map(x=>`<tr><td><a href="#cliente-${esc(x.clienteId)}">${esc(cliName(x.clienteId))}</a><div class="small muted">Convite em ${fmtD(x.dataConvite)}</div></td><td>${x.avaliacaoRecebida?`<span class="pill ok">Avaliou ${fmtD(x.dataAvaliacao)}</span>`:`<button class="btn sm ghost" data-rec="${esc(x.id)}">Confirmar avaliação</button>`}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum convite registrado.</div>'}<p class="note">Marque como avaliado só depois de ver a avaliação publicada no Google.</p></div></div>`;
+ $('#view').onclick=async e=>{const b=e.target.closest('[data-rec]');if(b){await save('convites',b.dataset.rec,{avaliacaoRecebida:true,dataAvaliacao:today()},1);toast('Avaliação registrada.')}};
+}
+
+/* ---------- Fidelidade ---------- */
+function vFid(){
+ const k=cfg(); head('Programa de fidelidade','Bronze, Prata e Gold pelos critérios definidos em Configurações');
+ const by=n=>S.clientes.filter(c=>st(c).nivel===n);
+ const sug=S.clientes.filter(c=>{const s=st(c);return s.nivel==='gold'||(s.nivel==='prata'&&s.cp.length>=k.goldMinCompras-1)}).filter(c=>!S.beneficios.some(b=>b.clienteId===c.id&&daysSince(b.data)<90));
+ const ben=S.beneficios.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+ $('#view').innerHTML=`<div class="kpis"><div class="kpi"><span>Bronze · cadastrados</span><b style="color:var(--bronze)">${by('bronze').length}</b></div><div class="kpi"><span>Prata · ${k.prataMinCompras}+ compras</span><b style="color:var(--silver)">${by('prata').length}</b></div><div class="kpi hi"><span>Gold · ${k.goldMinCompras}+ compras${k.goldMinValor?' ou '+money(k.goldMinValor):''}</span><b>${by('gold').length}</b></div><div class="kpi"><span>Benefícios aprovados</span><b>${ben.filter(b=>b.status==='aprovado').length}</b></div></div>
+ <div class="alert">O sistema só sugere. Todo desconto ou benefício precisa ser aprovado pelo responsável da empresa e fica registrado com o nome de quem autorizou.</div>
+ <div class="grid g2" style="align-items:start">
+ <div class="card"><h2>Oportunidades sugeridas</h2>${sug.length?`<table><tbody>${sug.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a><div class="small muted">${st(c).cp.length} compras · ${nivelPill(st(c).nivel)}</div></td><td style="text-align:right"><button class="btn sm ghost" data-sug="${esc(c.id)}">Propor benefício</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhuma oportunidade no momento.</div>'}</div>
+ <div class="card"><h2>Benefícios registrados</h2>${ben.length?`<table class="stack"><thead><tr><th>Cliente</th><th>Benefício</th><th>Status</th></tr></thead><tbody>${ben.map(b=>`<tr><td><a href="#cliente-${esc(b.clienteId)}">${esc(cliName(b.clienteId))}</a><div class="small muted">${fmtD(b.data)}</div></td><td>${esc(b.tipo)} ${b.valor?'· '+esc(b.valor):''}<div class="small muted">${esc(b.motivo||'')}</div></td><td>${b.status==='sugerido'?`<button class="btn sm" data-apr="${esc(b.id)}">Aprovar</button> <button class="btn sm ghost" data-rej="${esc(b.id)}">Recusar</button>`:`<span class="pill ${b.status==='aprovado'?'ok':'bad'}">${esc(b.status)}</span><div class="small muted">${esc(b.autorizadoPor||'')}</div>`}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum benefício registrado.</div>'}</div>
+ <div class="card"><h2>Clientes Gold</h2>${by('gold').length?`<table><tbody>${by('gold').map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a></td><td>${st(c).cp.length} compras</td><td>${money(st(c).valor||null)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum cliente Gold ainda.</div>'}</div>
+ <div class="card"><h2>Clientes Prata</h2>${by('prata').length?`<table><tbody>${by('prata').map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a></td><td>${st(c).cp.length} compras</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum cliente Prata ainda.</div>'}</div></div>`;
+ $('#view').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.sug)formBenef(b.dataset.sug);
+  if(b.dataset.apr||b.dataset.rej){const id=b.dataset.apr||b.dataset.rej;openDlg(b.dataset.apr?'Aprovar benefício':'Recusar benefício',`<label for="a_n">Nome de quem autoriza *</label><input id="a_n" value="${esc(localStorage_get('responsavel'))}">`,`<button class="btn ghost" data-close>Cancelar</button><button class="btn" id="a_ok">Confirmar</button>`);
+   $('#a_ok').onclick=async()=>{const n=$('#a_n').value.trim();if(!n){toast('Informe quem autoriza.',1);return}await save('beneficios',id,{status:b.dataset.apr?'aprovado':'recusado',autorizadoPor:n,dataDecisao:today()},1);closeDlg();toast('Decisão registrada.')}}};
+}
+function formBenef(cid){openDlg('Benefício para '+cliName(cid),`<form class="form">
+ <div><label for="b_t">Tipo</label><select id="b_t"><option>Desconto</option><option>Brinde</option><option>Frete grátis</option><option>Outro</option></select></div>
+ <div><label for="b_v">Valor ou percentual</label><input id="b_v" placeholder="ex.: 5% ou R$ 50"></div>
+ <div class="full"><label for="b_m">Motivo *</label><input id="b_m" placeholder="ex.: cliente recorrente, 5 compras no semestre"></div>
+ <div class="full"><label for="b_a">Autorizado por (deixe em branco para só sugerir)</label><input id="b_a"></div></form>
+ <p class="note">Benefícios nunca podem estar ligados a avaliações no Google.</p>`,`<button class="btn ghost" data-close>Cancelar</button><button class="btn" id="b_s">Salvar</button>`);
+ $('#b_s').onclick=async()=>{const m=$('#b_m').value.trim();if(!m){toast('Informe o motivo.',1);return}const a=$('#b_a').value.trim();
+  await save('beneficios',null,{clienteId:cid,data:today(),tipo:$('#b_t').value,valor:$('#b_v').value.trim(),motivo:m,autorizadoPor:a,status:a?'aprovado':'sugerido'});closeDlg();toast(a?'Benefício registrado.':'Sugestão registrada para aprovação.')}}
+
+/* ---------- Central WhatsApp ---------- */
+function vWa(){
+ head('Central de WhatsApp','Mensagens revisadas por você, enviadas pelo seu WhatsApp',`<button class="btn" id="nm">+ Novo modelo</button>`);
+ const f=UI.wa||(UI.wa={q:''});
+ const recentes=S.contatos.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||'')).slice(0,40);
+ $('#view').innerHTML=`<div class="alert">Não existe integração automática com o WhatsApp. O botão abre a conversa com o texto pronto e você envia manualmente.</div>
+ <div class="grid g2" style="align-items:start"><div class="card"><h2>Falar com um cliente</h2><input id="wq" placeholder="Buscar cliente" value="${esc(f.q)}" aria-label="Buscar cliente"><div id="wl" style="margin-top:8px"></div></div>
+ <div class="card"><h2>Modelos de mensagem <small>use {nome}, {loja} e {link}</small></h2><table><tbody>${modelos().map(m=>`<tr><td><b>${esc(m.nome)}</b> <span class="pill">${esc(m.tipo)}</span><div class="small muted">${esc(m.texto)}</div></td><td><button class="btn sm ghost" data-em="${esc(m.id)}">Editar</button></td></tr>`).join('')}</tbody></table>${S.modelos.length?'':'<p class="note">Estes são os modelos padrão. Ao editar um, todos passam a ficar salvos no banco.</p>'}</div>
+ <div class="card"><h2>Contatos registrados <small>${S.contatos.length} no total</small></h2>${recentes.length?`<table class="stack"><thead><tr><th>Data</th><th>Cliente</th><th>Tipo</th><th>Status</th></tr></thead><tbody>${recentes.map(x=>`<tr><td>${fmtD(x.data)}</td><td><a href="#cliente-${esc(x.clienteId)}">${esc(cliName(x.clienteId))}</a></td><td>${esc(x.tipo)}</td><td>${esc(x.status||'')}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum contato registrado.</div>'}</div></div>`;
+ const wl=()=>{const q=f.q.toLowerCase(),qd=digits(q);const L=S.clientes.filter(c=>!q||String(c.nome).toLowerCase().includes(q)||(qd.length>=3&&digits(c.whatsapp).includes(qd))).slice(0,12);
+  $('#wl').innerHTML=L.length?`<table><tbody>${L.map(c=>`<tr><td>${esc(c.nome)}<div class="small muted">${esc(fmtPhone(c.whatsapp))}</div></td><td style="text-align:right"><button class="btn sm wa" data-wa="${esc(c.id)}">Escrever</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum cliente encontrado.</div>'};
+ wl(); $('#wq').oninput=e=>{f.q=e.target.value;wl()}; $('#nm').onclick=()=>formModelo();
+ $('#view').onclick=e=>{const b=e.target.closest('[data-em]');if(b)formModelo(modelos().find(m=>m.id===b.dataset.em))};
+}
+function formModelo(m){m=m||{};openDlg(m.id?'Editar modelo':'Novo modelo',`<form class="form"><div><label for="m_n">Nome</label><input id="m_n" value="${esc(m.nome||'')}"></div>
+ <div><label for="m_t">Tipo</label><select id="m_t">${['Pós-venda','Agradecimento','Avaliação','Reativação','Orçamento','Outro'].map(t=>`<option ${m.tipo===t?'selected':''}>${t}</option>`).join('')}</select></div>
+ <div class="full"><label for="m_x">Texto</label><textarea id="m_x" rows="5">${esc(m.texto||'')}</textarea></div></form>`,`${m.id&&S.modelos.length?'<button class="btn danger" id="m_d">Excluir</button>':''}<button class="btn ghost" data-close>Cancelar</button><button class="btn" id="m_s">Salvar</button>`);
+ $('#m_s').onclick=async()=>{const d={nome:$('#m_n').value.trim(),tipo:$('#m_t').value,texto:$('#m_x').value.trim()};if(!d.nome||!d.texto){toast('Preencha nome e texto.',1);return}
+  if(!S.modelos.length)for(const p of MODELOS_PADRAO)if(p.id!==m.id)await save('modelos',p.id,{nome:p.nome,tipo:p.tipo,texto:p.texto});
+  await save('modelos',m.id||null,d);closeDlg();toast('Modelo salvo.')};
+ if($('#m_d'))$('#m_d').onclick=async()=>{await del('modelos',m.id);closeDlg();toast('Modelo excluído.')};
+}
+
+/* ---------- Inativos ---------- */
+function vIna(){
+ const f=UI.ina||(UI.ina={d:90}); head('Clientes inativos','Clientes que já compraram e estão sem comprar há algum tempo');
+ const L=S.clientes.filter(c=>{const d=st(c).diasSemCompra;return d!=null&&d>=f.d&&!c.optOut}).sort((a,b)=>st(b).diasSemCompra-st(a).diasSemCompra);
+ const so=S.clientes.filter(c=>{const s=st(c);return !s.cp.length&&s.orc.length&&(daysSince(s.ultimoContato)??0)>=Math.min(f.d,30)&&!c.optOut});
+ $('#view').innerHTML=`<div class="tabs">${[30,60,90,180].map(d=>`<button data-d="${d}" class="${f.d===d?'on':''}">${d}+ dias</button>`).join('')}</div>
+ <div class="grid g2" style="align-items:start"><div class="card"><h2>Sem compra há ${f.d}+ dias <small>${L.length}</small></h2>${L.length?`<table class="stack"><thead><tr><th>Cliente</th><th>Última compra</th><th>Dias</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a> ${nivelPill(st(c).nivel)}</td><td>${fmtD(st(c).ultimaCompra)}</td><td>${st(c).diasSemCompra}</td><td><button class="btn sm wa" data-wa="${esc(c.id)}" data-m="rea">Reativar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Nenhum cliente nesse período.</div>'}</div>
+ <div class="card"><h2>Pediram orçamento e não compraram <small>${so.length}</small></h2>${so.length?`<table><tbody>${so.map(c=>`<tr><td><a href="#cliente-${esc(c.id)}">${esc(c.nome)}</a><div class="small muted">${esc(st(c).orc[0]?.produtos||'')}</div></td><td class="small">${fmtD(st(c).ultimoContato)}</td><td><button class="btn sm ghost" data-wa="${esc(c.id)}" data-m="orc">Retomar</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Ninguém nesta lista.</div>'}
+ <h2 style="margin-top:18px">Sugestões de mensagem</h2><ul class="small" style="padding-left:18px;margin:0"><li>Pergunte sobre a obra ou reforma, sem pressão de venda.</li><li>Lembre o que o cliente comprou da última vez e ofereça o complemento (ex.: quem levou telha pode precisar de caibro e ripa).</li><li>Para quem só pediu orçamento, ofereça refazer com outras medidas ou prazos.</li><li>Evite mandar mais de uma mensagem de reativação por mês para a mesma pessoa.</li></ul></div></div>`;
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{f.d=+b.dataset.d;vIna()});
+}
+
+/* ---------- Relatórios ---------- */
+function vRel(){
+ head('Relatórios','Indicadores dos últimos 12 meses',`<button class="btn ghost" id="xcsv">Exportar CSV</button><button class="btn" id="xxls">Exportar Excel</button>`);
+ const C=S.clientes; const ms=months(12);
+ const novos=byMonth(C,'primeiroContato',12);
+ const recorr=C.filter(c=>st(c).recorrente).length;
+ const reat=C.filter(c=>{const cp=st(c).cp;return cp.length>=2&&cp.some((x,i)=>cp[i+1]&&(parseD(x.data)-parseD(cp[i+1].data))/864e5>=90)}).length;
+ const posF=S.contatos.filter(x=>x.tipo==='Pós-venda').length; const conv=S.convites.length, av=S.convites.filter(x=>x.avaliacaoRecebida).length;
+ const desc=S.beneficios.filter(b=>b.status==='aprovado');
+ const cart=ms.map(m=>[m,C.filter(c=>(c.primeiroContato||'')<=m+'-31').length]);
+ $('#view').innerHTML=`<div class="kpis"><div class="kpi hi"><span>Carteira total</span><b>${C.length}</b></div><div class="kpi"><span>Recorrentes</span><b>${recorr}</b></div><div class="kpi"><span>Reativados</span><b>${reat}</b></div><div class="kpi"><span>Pós-vendas feitos</span><b>${posF}</b></div><div class="kpi"><span>Convites de avaliação</span><b>${conv}</b></div><div class="kpi"><span>Avaliações registradas</span><b>${av}</b></div><div class="kpi"><span>Benefícios concedidos</span><b>${desc.length}</b></div></div>
+ <div class="grid g2"><div class="card"><h2>Crescimento da carteira <small>clientes acumulados</small></h2>${bars(cart)}</div><div class="card"><h2>Clientes novos por mês</h2>${bars(novos)}</div>
+ <div class="card"><h2>Compras por mês <small>confirmadas e presumidas</small></h2>${bars(byMonth(S.compras,'data',12))}</div><div class="card"><h2>Contatos registrados por mês</h2>${bars(byMonth(S.contatos.map(x=>({d:(x.data||'').slice(0,10)})),'d',12))}</div></div>
+ <p class="note">“Reativado” = cliente que voltou a comprar depois de 90 dias ou mais sem compras. Os gráficos só mostram o que foi registrado no sistema.</p>`;
+ $('#xcsv').onclick=()=>exportar('csv');$('#xxls').onclick=()=>exportar('xlsx');
+}
+function tabelas(){return {
+ Clientes:S.clientes.map(c=>{const s=st(c);return {Nome:c.nome,WhatsApp:fmtPhone(c.whatsapp),Perfil:c.perfil||'','Primeiro contato':fmtD(c.primeiroContato),'Último contato':fmtD(s.ultimoContato),'Última compra':fmtD(s.ultimaCompra),Compras:s.cp.length,Orçamentos:s.orc.length,'Valor registrado':s.valor||'',Nível:s.nivel,'Pós-venda':s.posVenda,'Produtos':s.produtos.join(', '),Observações:c.observacoes||'','Não contatar':c.optOut?'sim':'',Origem:c.origem||''}}),
+ Compras:S.compras.map(x=>({Cliente:cliName(x.clienteId),Data:fmtD(x.data),Produtos:x.produtos||'',Valor:x.valor??'',Confirmação:x.confirmacao||'',Origem:x.origem||''})),
+ Orçamentos:S.orcamentos.map(x=>({Cliente:cliName(x.clienteId),Data:fmtD(x.data),Produtos:x.produtos||'',Valor:x.valor??'',Status:x.status||'pendente',Origem:x.origem||''})),
+ Contatos:S.contatos.map(x=>({Cliente:cliName(x.clienteId),Data:fmtD(x.data),Tipo:x.tipo,Mensagem:x.mensagem||'',Resposta:x.resposta||'',Status:x.status||''})),
+ Avaliações:S.convites.map(x=>({Cliente:cliName(x.clienteId),Convite:fmtD(x.dataConvite),Avaliou:x.avaliacaoRecebida?'sim':'não',Data:fmtD(x.dataAvaliacao)})),
+ Benefícios:S.beneficios.map(x=>({Cliente:cliName(x.clienteId),Data:fmtD(x.data),Tipo:x.tipo,Valor:x.valor||'',Motivo:x.motivo||'',Status:x.status,'Autorizado por':x.autorizadoPor||''}))}}
+const csvOf=rows=>{if(!rows.length)return '';const h=Object.keys(rows[0]);const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[";\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return '\ufeff'+[h.map(q).join(';'),...rows.map(r=>h.map(k=>q(r[k])).join(';'))].join('\n')};
+async function download(name,data,type){const dl=await claude?.use?.('downloads');if(!dl){toast('Download indisponível neste acesso.',1);return}try{await dl.save({filename:name,data:typeof data==='string'?new Blob([data],{type}):data});toast('Arquivo gerado.')}catch{toast('Download cancelado ou recusado.',1)}}
+async function exportar(fmt){const T=tabelas(),dt=today();
+ if(fmt==='csv'){await download('madeireira-ideal-clientes-'+dt+'.csv',csvOf(T.Clientes),'text/csv');return}
+ toast('Gerando planilha…');
+ if(!window.XLSX){await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=r;s.onerror=j;document.head.append(s)}).catch(()=>{})}
+ if(!window.XLSX){toast('Não foi possível carregar o gerador de Excel. Use CSV.',1);return}
+ const wb=XLSX.utils.book_new();for(const[n,rows]of Object.entries(T))XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{'(vazio)':''}]),n.slice(0,31));
+ const out=XLSX.write(wb,{type:'array',bookType:'xlsx'});await download('madeireira-ideal-crm-'+dt+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+
+/* ---------- Importar ---------- */
+function vImp(){
+ head('Importar dados','Adicione clientes por planilha CSV sem duplicar');
+ $('#view').innerHTML=`<div class="grid g2" style="align-items:start"><div class="card"><h2>Importar CSV</h2>
+ <p class="small">Colunas aceitas (cabeçalho na primeira linha, separador ; ou ,): <b>nome</b>, <b>whatsapp</b>, primeiro_contato (dd/mm/aaaa), perfil, observacoes.</p>
+ <input type="file" id="fcsv" accept=".csv,text/csv" aria-label="Arquivo CSV"><div id="prev" style="margin-top:14px"></div></div>
+ <div class="card"><h2>Como funciona</h2><ul class="small" style="padding-left:18px;margin:0"><li>Clientes com o mesmo WhatsApp de alguém já cadastrado são ignorados.</li><li>Cada cliente importado guarda a origem (nome do arquivo) e a data da importação.</li><li>A importação cria só cadastros. Compras e orçamentos são registrados na ficha de cada cliente, para não misturar orçamento com venda.</li></ul>
+ <button class="btn ghost sm" id="modelo" style="margin-top:14px">Baixar modelo de CSV</button></div></div>`;
+ $('#modelo').onclick=()=>download('modelo-importacao.csv','\ufeffnome;whatsapp;primeiro_contato;perfil;observacoes\n','text/csv');
+ $('#fcsv').onchange=async e=>{const file=e.target.files[0];if(!file)return;const txt=await file.text();const rows=parseCSV(txt);
+  if(rows.length<2){$('#prev').innerHTML='<div class="alert bad">Arquivo vazio ou sem cabeçalho.</div>';return}
+  const h=rows[0].map(x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim());const ix=k=>h.findIndex(x=>x.includes(k));
+  const iN=ix('nome'),iW=h.findIndex(x=>/whats|telefone|celular|fone/.test(x)),iD=ix('primeiro'),iP=ix('perfil'),iO=ix('obs');
+  if(iN<0||iW<0){$('#prev').innerHTML='<div class="alert bad">O arquivo precisa das colunas nome e whatsapp.</div>';return}
+  const exist=new Set(S.clientes.map(c=>phoneWa(c.whatsapp)));const novos=[],dup=[],inv=[];
+  for(const r of rows.slice(1)){if(!r.some(x=>x.trim()))continue;const wa=phoneWa(r[iW]),nome=(r[iN]||'').trim();
+   if(!nome||wa.length<12){inv.push(nome||r[iW]);continue} if(exist.has(wa)){dup.push(nome);continue} exist.add(wa);
+   const dm=(r[iD]||'').match(/(\d{2})\/(\d{2})\/(\d{4})/);novos.push({nome,whatsapp:wa,primeiroContato:dm?`${dm[3]}-${dm[2]}-${dm[1]}`:today(),perfil:iP>=0?r[iP].trim():'',observacoes:iO>=0?r[iO].trim():''})}
+  $('#prev').innerHTML=`<div class="alert">${novos.length} novos · ${dup.length} já cadastrados (ignorados) · ${inv.length} sem nome ou telefone válido</div>${novos.length?`<button class="btn" id="doimp">Importar ${novos.length} clientes</button>`:''}`;
+  if(novos.length)$('#doimp').onclick=async()=>{const b=$('#doimp');b.disabled=true;let i=0;try{for(const n of novos){await save('clientes',null,{...n,origem:'Importação CSV: '+file.name+' em '+fmtD(today())});b.innerHTML=`<span class="spin"></span> ${++i}/${novos.length}`}toast(i+' clientes importados.');location.hash='clientes'}catch{b.disabled=false;b.textContent='Tentar de novo'}}};
+}
+function parseCSV(t){const sep=(t.split('\n')[0].match(/;/g)||[]).length>=(t.split('\n')[0].match(/,/g)||[]).length?';':',';const out=[];let row=[],cur='',q=false;t=t.replace(/^\ufeff/,'');
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}else if(ch==='"')q=true;else if(ch===sep){row.push(cur);cur=''}else if(ch==='\n'){row.push(cur.replace(/\r$/,''));out.push(row);row=[];cur=''}else cur+=ch}
+ if(cur||row.length){row.push(cur);out.push(row)}return out}
+
+/* ---------- Configurações ---------- */
+function vCfg(){const k=cfg();
+ head('Configurações','Link de avaliação, critérios de fidelidade e privacidade');
+ $('#view').innerHTML=`<div class="grid g2" style="align-items:start"><div class="card"><h2>Empresa e campanha</h2><form class="form">
+ <div class="full"><label for="k_l">Link oficial de avaliação no Google</label><input id="k_l" type="url" placeholder="https://g.page/r/..." value="${esc(k.linkAvaliacao)}"><p class="note">No Perfil da Empresa no Google: “Pedir avaliações” → copiar link.</p></div>
+ <div class="full"><label for="k_n">Nome usado nas mensagens</label><input id="k_n" value="${esc(k.lojaNome)}"></div>
+ <div class="full"><label for="k_r">Seu nome (fica salvo só neste aparelho, para registrar quem fez o contato)</label><input id="k_r" value="${esc(localStorage_get('responsavel'))}"></div></form></div>
+ <div class="card"><h2>Critérios de fidelidade</h2><form class="form">
+ <div><label for="k_p">Prata a partir de (compras)</label><input id="k_p" type="number" min="1" value="${k.prataMinCompras}"></div>
+ <div><label for="k_g">Gold a partir de (compras)</label><input id="k_g" type="number" min="1" value="${k.goldMinCompras}"></div>
+ <div><label for="k_v">ou Gold a partir de (R$ em compras)</label><input id="k_v" type="number" min="0" value="${k.goldMinValor||''}"></div>
+ <div><label for="k_a">Cliente ativo se teve contato nos últimos (dias)</label><input id="k_a" type="number" min="1" value="${k.ativoDias}"></div></form></div>
+ <div class="card"><h2>Privacidade e LGPD</h2><ul class="small" style="padding-left:18px;margin:0"><li>Só acessa o sistema quem o responsável convidar pelo botão Compartilhar, com login.</li><li>Guarde apenas o necessário para o atendimento: nome, WhatsApp e histórico comercial. Não registre CPF, endereço completo ou dados bancários nas observações.</li><li>Se o cliente pedir para não receber mensagens, marque “Não quer receber mensagens” na ficha.</li><li>Na ficha de cada cliente há “Exportar dados” (direito de acesso) e “Excluir cliente” (direito de exclusão).</li></ul></div></div>
+ <div class="row" style="margin-top:14px"><button class="btn" id="k_s">Salvar configurações</button></div>`;
+ $('#k_s').onclick=async()=>{const l=$('#k_l').value.trim();if(l&&!/^https:\/\//.test(l)){toast('O link precisa começar com https://',1);return}
+  localStorage_set('responsavel',$('#k_r').value.trim());
+  const d={linkAvaliacao:l,lojaNome:$('#k_n').value.trim()||'Madeireira Ideal',prataMinCompras:+$('#k_p').value||2,goldMinCompras:+$('#k_g').value||4,goldMinValor:+$('#k_v').value||0,ativoDias:+$('#k_a').value||90};
+  if(d.goldMinCompras<=d.prataMinCompras){toast('Gold precisa de mais compras que Prata.',1);return}
+  await save('config','geral',d);toast('Configurações salvas.')};
+}
+
+/* ---------- Inicialização ---------- */
+let timer, gotFresh=new Set(), render=null;
+const sched=()=>{cancelAnimationFrame(render);render=requestAnimationFrame(()=>{if(dlg.open)return;const y=scrollY;route();scrollTo(0,y)})};
+dlg.addEventListener('close',sched);
+(async()=>{
+ drawNav(); head('Carregando…');
+ timer=setTimeout(()=>{if(!S.ready){$('#banner').innerHTML='<div class="alert warn">O banco de dados está demorando para responder. Verifique sua conexão; os dados aparecem assim que ele responder.</div>'}},10000);
+ db=await claude?.use?.('db');
+ if(!db){clearTimeout(timer);head('Acesso indisponível');$('#view').innerHTML='<div class="alert bad">Não foi possível conectar ao banco de dados. Entre com sua conta Claude convidada pelo responsável e abra o sistema de novo.</div>';return}
+ const user=await claude.use('user'); try{const cw=await user?.can?.('data.write');if(cw===false){canWrite=false;$('#banner').innerHTML='<div class="alert warn">Seu acesso é somente leitura. Peça ao responsável o nível Colaborador para registrar dados.</div>'}}catch{}
+ for(const col of COLS){db.collection(col).onSnapshot(snap=>{S[col]=snap.docs.map(d=>({id:d.id,...d.data()}));if(!snap.metadata.fromCache)gotFresh.add(col);
+   if(!S.ready&&gotFresh.size===COLS.length){S.ready=true;clearTimeout(timer);if(!canWrite);else $('#banner').innerHTML=''}
+   if(S.ready)sched()},e=>{clearTimeout(timer);S.ready=true;$('#banner').innerHTML='<div class="alert bad">Erro ao ler os dados ('+esc(e?.code||'desconhecido')+'). Atualize a página. Se continuar, fale com o responsável.</div>';sched()})}
+})();
+}
+</script>
+</body>
+</html>
