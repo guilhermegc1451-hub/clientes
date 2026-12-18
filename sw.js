@@ -1,6 +1,6 @@
-// VINKIE: guarda a casca do app para abrir rápido; os dados sempre vêm do servidor.
-const CACHE='vinkie-v3';
-const CASCA=['./','index.html','manifest.webmanifest','tico.webp','icon-96.png','icon-192.png','icon-512.png'];
+// Vinkie: guarda a casca do app para abrir rápido; os dados sempre vêm do servidor.
+const CACHE='vinkie-v4';
+const CASCA=['./','index.html','manifest.webmanifest','tico.webp','logo.png','icon-maskable.png','icon-96.png','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CASCA)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
